@@ -79,9 +79,11 @@ The MVP covers finding dining halls, viewing scraped menus with dietary safety i
 | --- | --- |
 | [`web/`](web/) | Student web app (React + TypeScript + Vite). Runs on a built-in mock API until the backend is ready. See [web/README.md](web/README.md) for setup, architecture and the proposed API contract. |
 | [`supabase/`](supabase/) | Supabase project: database migrations and auth config for student accounts. |
-| [`docs/`](docs/) | Project documentation: how SafeBite works, Supabase setup, authentication, database, row level security, security. Start at [docs/README.md](docs/README.md). |
+| [`docs/`](docs/) | Project documentation: how SafeBite works, the roadmap, setup, authentication, database, row level security, security. Start at [docs/README.md](docs/README.md). |
+| [`data/uc-dining/`](data/uc-dining/) | The 2026-10-19 UC Dining seed export the importer will load. |
+| [`scripts/`](scripts/) | `generate-mock-fixtures.mjs` turns the seed export into the web app's sample data. |
 
-The backend API and the menu scraper will live alongside it (for example in `api/` and `scraper/`).
+The menu importer and, later, the scheduled collector will live alongside these; their contract is in [docs/dining-data-import.md](docs/dining-data-import.md).
 
 To run the web app locally:
 
@@ -97,13 +99,17 @@ Work is tracked as GitHub Issues on the project board using Backlog, Ready, In P
 
 ## Phases
 
-1. Planning & Architecture
-2. UX & Prototype
-3. Backend Foundation (including the menu scraper and data pipeline)
-4. Student Web App
-5. Crowd, Orders & Admin (stretch / deferred, see [Later](#later-needs-data-or-access-we-dont-have-yet))
-6. Integration & Testing
-7. Final Delivery
+Status as of 2026-11-02. Details, next steps and open decisions: **[docs/roadmap.md](docs/roadmap.md)**.
+
+| Phase | Status |
+| --- | --- |
+| 1. Planning & Architecture | Mostly done (hosting and scraping approach still open) |
+| 2. UX & Prototype | Done |
+| 3. Backend Foundation (including the menu scraper and data pipeline) | In progress: accounts and student tables live in Supabase; dining schema written but not applied; importer not built |
+| 4. Student Web App | Built, running on the 2026-10-19 UC Dining export |
+| 5. Crowd, Orders & Admin | Deferred (stretch, see [Later](#later-needs-data-or-access-we-dont-have-yet)) |
+| 6. Integration & Testing | In progress: 210 automated tests passing; live sign-up and sign-in tested |
+| 7. Final Delivery | Not started |
 
 ## Team roles
 
@@ -115,7 +121,7 @@ Roles and ownership are recorded per issue. Student-facing web, backend/data (in
 - Markdown documentation in the repository for the project plan and technical decisions.
 - Figma for UX and prototype work, as tracked in the planning issues.
 - A responsive web application for implementation and demonstration: React, TypeScript, Vite, Tailwind CSS and TanStack Query (see [web/README.md](web/README.md)).
-- Supabase (Postgres + Auth) for student accounts and their dietary profiles, favorites and reports (see [docs/supabase-setup.md](docs/supabase-setup.md)).
+- Supabase (Postgres + Auth) for student accounts (email + password) and their dietary profiles, favorites and reports (see [docs/supabase-setup.md](docs/supabase-setup.md)).
 - A scheduled scraper that collects and normalizes UC Dining menu, ingredient, allergen, and nutrition data.
 - Hosting and the scraping stack are still to be selected and documented in the technology-stack planning issue.
 

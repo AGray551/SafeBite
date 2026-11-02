@@ -46,7 +46,7 @@ Incorrect-information reports for the SafeBite team to review (in the dashboard'
 
 ### Dining data and safety alerts
 
-`dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes` and `safety_alerts` are created by the `dining_data_pipeline` migration. Dining snapshots are append-only, source provenance is retained, and only the server-side importer can write them. Students may read public dining data and only their own safety alerts. The full seed-import and live-collector contract is in [dining-data-import.md](dining-data-import.md).
+`dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes` and `safety_alerts` are created by the `dining_data_pipeline` migration, which is **not yet applied to the team project** (see [roadmap.md](roadmap.md)). Dining snapshots are append-only, source provenance is retained, and only the server-side importer can write them. Students may read public dining data and only their own safety alerts. The full seed-import and live-collector contract is in [dining-data-import.md](dining-data-import.md).
 
 ## Who can access what
 
