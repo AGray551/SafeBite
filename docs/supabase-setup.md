@@ -6,13 +6,13 @@ One-time setup of the Supabase project. **Teammates: you want [local-setup.md](l
 
 The team's project is **SafeBite** (ref `taljrvrqbfkqzbibaqba`, URL `https://taljrvrqbfkqzbibaqba.supabase.co`).
 
-| Step                      | Status                                                           |
-| ------------------------- | ---------------------------------------------------------------- |
-| 1. Create the tables      | Done on 2026-10-19 (migration `20261019215226_student_accounts`) |
-| 2. Configure sign-in      | **To do** in the dashboard                                       |
-| 3. Invite teammates       | Conner                                                           |
-| 4. Connect your local app | Each teammate; see [local-setup.md](local-setup.md)              |
-| Hosting the app           | Later; see [the last section](#hosting-the-app-later)            |
+| Step                      | Status                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Create the tables      | Student tables done on 2026-10-19 (`20261019215226_student_accounts`); dining tables **not applied yet** (`20261021234529_dining_data_pipeline`) |
+| 2. Configure sign-in      | Email confirmation works; confirm the minimum password length and decide on email delivery ([roadmap](roadmap.md#decisions-needed))              |
+| 3. Invite teammates       | Conner                                                                                                                                           |
+| 4. Connect your local app | Each teammate; see [local-setup.md](local-setup.md)                                                                                              |
+| Hosting the app           | Later; see [the last section](#hosting-the-app-later)                                                                                            |
 
 For a brand-new Supabase project (for example a separate one for the final demo), do every step.
 

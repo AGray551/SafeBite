@@ -40,7 +40,7 @@ CI (`.github/workflows/web.yml`) runs lint, format check, typecheck, tests and b
 | Styling                   | **Tailwind CSS v4**                | Design tokens from the wireframes live in one CSS file as variables.                                                                                |
 | Icons                     | **lucide-react**                   | Consistent, tree-shakeable icon set.                                                                                                                |
 | Map                       | **Leaflet + react-leaflet**        | Free OpenStreetMap tiles, no API key needed.                                                                                                        |
-| Accounts                  | **Supabase** (`supabase-js`)       | Hosted email-code auth and signed sessions; row level security protects student data without custom passwords.                                      |
+| Accounts                  | **Supabase** (`supabase-js`)       | Hosted email + password auth with email confirmation and signed sessions; row level security protects student data.                                 |
 | Tests                     | **Vitest + Testing Library**       | Same config as Vite, fast, and tests behaviour the way users see it.                                                                                |
 
 ## Project structure
@@ -77,7 +77,7 @@ Conventions:
 2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the Supabase dashboard (**Project Settings → API Keys**).
 3. Restart `npm run dev`.
 
-Supabase handles email-code sign-in, sign-out, session refresh, and the JWT sent to the backend. Student data, halls, menus, items, and alerts use the mock API until `VITE_API_BASE_URL` is configured. Guests keep their profile and favorites on the device. Teammates: follow [docs/local-setup.md](../docs/local-setup.md). One-time project setup (schema, auth settings) is in [docs/supabase-setup.md](../docs/supabase-setup.md).
+Supabase handles sign-up (with email confirmation), email + password sign-in, sign-out, session refresh, and the JWT sent to any backend. Signed-in students' dietary profile, favorites and reports are stored in Supabase. Halls, menus, items and alerts still come from the sample data until the importer fills Supabase (see [docs/roadmap.md](../docs/roadmap.md)), or from the REST API if `VITE_API_BASE_URL` is set. Guests keep their profile and favorites on the device. Teammates: follow [docs/local-setup.md](../docs/local-setup.md). One-time project setup (schema, auth settings) is in [docs/supabase-setup.md](../docs/supabase-setup.md).
 
 If the project requires email confirmation, sign-up shows "Check your email" and the link in the email opens `/auth/callback`, which signs the student in.
 
@@ -129,7 +129,7 @@ Status is always shown with an icon, a word **and** a border style (solid, dashe
 
 ## What's placeholder for now
 
-- **Sample data:** dishes and hours in `mock/fixtures.ts` are for demo only and need to be replaced by scraped data. Addresses are real; coordinates were looked up from OpenStreetMap.
+- **Sample data:** menus come from the 2026-10-19 UC Dining export (`mock/realFixtures.ts`), a snapshot rather than live data, until the importer loads it into Supabase.
 - **Map tiles:** the map uses Leaflet with the public OpenStreetMap tile server, which is fine for development and demos. For a public launch, switch `TILE_URL` in `features/dining/CampusMap.tsx` to a tile provider with a usage plan (OpenStreetMap's tile policy doesn't allow heavy production traffic).
 - **Photos:** food images are placeholders until the scraper collects them.
 - **Password reset** isn't wired up yet. Supabase supports it (`resetPasswordForEmail`); it needs a "set a new password" screen.

@@ -11,9 +11,9 @@ How SafeBite keeps students' dietary data private, what has been checked, and wh
 
 ## What has been verified
 
-On **2026-10-19**, on the team's Supabase project (`SafeBite`, ref `taljrvrqbfkqzbibaqba`):
+Last checked **2026-11-02** on the team's Supabase project (`SafeBite`, ref `taljrvrqbfkqzbibaqba`). It holds only the student tables; the dining tables aren't applied yet, so they aren't covered below.
 
-- **Security Advisor:** no findings.
+- **Security Advisor:** one warning, _Leaked password protection disabled_. That setting needs Supabase's Pro plan (see [Known limits](#known-limits)). No row-level-security findings.
 - **Policies and privileges** match [rls.md](rls.md) (checked from `pg_policies` and the table grants).
 - **[`supabase/tests/rls_check.sql`](../supabase/tests/rls_check.sql): RLS CHECK PASSED.** All 11 attempts were blocked, and the check saved nothing:
 
@@ -43,6 +43,8 @@ These are Auth settings, set in the Supabase dashboard rather than in the databa
 
 - **Report spam.** Anyone, signed in or not, can send reports of up to 1000 characters. Supabase's API rate limits are the only brake. If spam becomes a problem, require sign-in to report or add a CAPTCHA.
 - **Guest data** stays in the browser's localStorage, where anyone using that browser can read it.
+- **Leaked-password protection is off.** Supabase can reject passwords found in known data breaches, but only on the Pro plan. On the free plan, consider requiring letters and digits (**Authentication → Sign In / Providers → Email → Password requirements**).
+- **Confirmation emails are rate-limited.** Supabase's built-in email sender allows only about 2 emails an hour for the whole project. Custom SMTP (for example Resend or Brevo) raises the limit; see [roadmap.md](roadmap.md#decisions-needed).
 - **Allergen data accuracy** isn't a security property, but it's the biggest safety risk. The app shows when data was last updated and tells students with severe allergies to confirm with dining staff.
 
 ## Reporting a problem
