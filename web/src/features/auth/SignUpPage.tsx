@@ -4,22 +4,27 @@ import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/TextField';
 import { AuthShell } from './AuthShell';
 import { useAuth } from './authContext';
-import { EMAIL_PATTERN, returnPath, verifyEmailPath } from './authRoutes';
+import { afterSignInPath, confirmEmailPath, EMAIL_PATTERN, returnPath } from './authRoutes';
+import { PasswordField } from './PasswordField';
+
+const MIN_PASSWORD_LENGTH = 8;
 
 interface FieldErrors {
   firstName?: string;
   lastName?: string;
   email?: string;
+  password?: string;
   form?: string;
 }
 
 export function SignUpPage() {
-  const { sendEmailCode } = useAuth();
+  const { signUp } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,6 +36,9 @@ export function SignUpPage() {
     if (!names.firstName) nextErrors.firstName = 'Enter your first name.';
     if (!names.lastName) nextErrors.lastName = 'Enter your last name.';
     if (!EMAIL_PATTERN.test(normalizedEmail)) nextErrors.email = 'Enter a valid email address.';
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      nextErrors.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+    }
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       return;
@@ -39,14 +47,16 @@ export function SignUpPage() {
     setSubmitting(true);
     setErrors({});
     try {
-      await sendEmailCode(normalizedEmail, { mode: 'sign-up', ...names });
-      // Names ride in navigation state rather than the URL.
-      navigate(verifyEmailPath(normalizedEmail, 'sign-up', returnPath(location.state)), {
-        state: names,
+      const next = returnPath(location.state);
+      const session = await signUp({ ...names, email: normalizedEmail, password });
+      // Without a session, Supabase is waiting for the student to confirm their email.
+      navigate(session ? afterSignInPath(next) : confirmEmailPath(normalizedEmail, next), {
+        replace: true,
       });
     } catch (cause) {
       setErrors({
-        form: cause instanceof Error ? cause.message : 'We could not send a code. Try again.',
+        form:
+          cause instanceof Error ? cause.message : 'We could not create your account. Try again.',
       });
     } finally {
       setSubmitting(false);
@@ -87,13 +97,21 @@ export function SignUpPage() {
           onChange={(event) => setEmail(event.target.value)}
           error={errors.email}
         />
+        <PasswordField
+          label="Password"
+          autoComplete="new-password"
+          placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          error={errors.password}
+        />
         {errors.form && (
           <p role="alert" className="m-0 font-bold text-avoid">
             {errors.form}
           </p>
         )}
         <Button type="submit" disabled={submitting}>
-          {submitting ? 'Sending code…' : 'Create account'}
+          {submitting ? 'Creating account…' : 'Create account'}
         </Button>
       </form>
       <div className="mt-6 rounded-control bg-brand-tint px-4 py-3 text-sm leading-relaxed text-ink-2">

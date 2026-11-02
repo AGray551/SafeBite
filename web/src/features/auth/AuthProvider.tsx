@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { api, usingMockApi } from '@/api';
+import { api } from '@/api';
 import { queryKeys } from '@/api/queries';
 import type { Session } from '@/api/schemas';
 import { storeBackendSession, supabase, toSafeBiteSession } from '@/lib/supabase';
-import { AuthContext, type AuthContextValue, type SendEmailCodeOptions } from './authContext';
+import { AuthContext, type AuthContextValue, type SignUpDetails } from './authContext';
 
 const GUEST_KEY = 'safebite.guest';
 
@@ -16,7 +16,7 @@ function readGuestFlag(): boolean {
   }
 }
 
-function fullName({ firstName, lastName }: SendEmailCodeOptions): string {
+function fullName({ firstName, lastName }: Pick<SignUpDetails, 'firstName' | 'lastName'>): string {
   return [firstName, lastName].filter(Boolean).join(' ');
 }
 
@@ -94,56 +94,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       hasEntered: Boolean(session) || isGuest,
       isLoading: sessionQuery.isLoading,
       continueAsGuest: () => setGuest(true),
-      sendEmailCode: async (email, options = { mode: 'sign-in' }) => {
-        if (!supabase) {
-          if (usingMockApi) return;
-          throw new Error('Email sign-in requires Supabase to be configured.');
-        }
-        const isSignUp = options.mode === 'sign-up';
-        const name = fullName(options);
-        const { error } = await supabase.auth.signInWithOtp({
-          email,
-          options: {
-            shouldCreateUser: isSignUp,
-            data:
-              isSignUp && name
-                ? { name, first_name: options.firstName, last_name: options.lastName }
-                : undefined,
-          },
-        });
-        if (error) {
-          // Supabase refuses OTP sign-in for an email with no account.
-          if (!isSignUp && /signups not allowed/i.test(error.message)) {
-            throw new Error('No SafeBite account uses that email yet. Sign up to create one.');
-          }
-          throw error;
-        }
-      },
-      verifyEmailCode: async (email, code, options) => {
-        if (!supabase) {
-          if (!usingMockApi) throw new Error('Email sign-in requires Supabase to be configured.');
-          if (code !== '123456') throw new Error('Use 123456 while running the mock app.');
-          const name = options && fullName(options);
-          const mockSession =
-            options?.mode === 'sign-up' && name
-              ? await api.auth.signUp({ name, email, password: 'mock-code' })
-              : await api.auth.signIn({ email, password: 'mock-code' });
-          if (!mockSession) throw new Error('No session was returned. Try signing in.');
-          onSignedIn(mockSession);
-          return mockSession;
-        }
-        const { data, error } = await supabase.auth.verifyOtp({
-          email,
-          token: code,
-          type: 'email',
-        });
-        if (error) throw error;
-        if (!data.session)
-          throw new Error('No session was returned. Request a new code and try again.');
-        const nextSession = toSafeBiteSession(data.session);
+      // api.auth is Supabase when it's configured, otherwise the mock or the REST API.
+      signIn: async (email, password) => {
+        const nextSession = await api.auth.signIn({ email, password });
         onSignedIn(nextSession);
         return nextSession;
       },
+      signUp: async (details) => {
+        const nextSession = await api.auth.signUp({
+          name: fullName(details),
+          email: details.email,
+          password: details.password,
+        });
+        // No session yet means "confirm your email"; the link signs them in later.
+        if (nextSession) onSignedIn(nextSession);
+        return nextSession;
+      },
+      resendConfirmation: (email) => api.auth.resendConfirmation(email),
       signOut: signOutMutation.mutateAsync,
     }),
     [isGuest, onSignedIn, session, sessionQuery.isLoading, setGuest, signOutMutation.mutateAsync],

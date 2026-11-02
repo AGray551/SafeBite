@@ -12,7 +12,6 @@
  * private.
  */
 import {
-  createClient,
   type AuthError,
   type PostgrestSingleResponse,
   type SupabaseClient,
@@ -33,14 +32,10 @@ const AUTH_MESSAGES: Partial<Record<string, string>> = {
   invalid_credentials: "That email and password don't match. Try again.",
   email_not_confirmed: 'Confirm your email first: open the link we sent you.',
   user_already_exists: 'An account with this email already exists. Sign in instead.',
+  // Supabase's built-in email sender allows only a few emails per hour.
+  over_email_send_rate_limit: 'Too many emails were sent. Wait a few minutes, then try again.',
+  over_request_rate_limit: 'Too many attempts. Wait a few minutes, then try again.',
 };
-
-export function createSupabase(url: string, publishableKey: string): SupabaseClient {
-  return createClient(url, publishableKey, {
-    // PKCE: the email confirmation link carries a one-time code instead of tokens.
-    auth: { flowType: 'pkce' },
-  });
-}
 
 function authError(error: AuthError): ApiError {
   return new ApiError(
@@ -123,6 +118,14 @@ export function createSupabaseApi(supabase: SupabaseClient, dining: SafeBiteApi)
       async getSession() {
         const { data } = await supabase.auth.getSession();
         return data.session ? toSession(data.session) : null;
+      },
+      async resendConfirmation(email) {
+        const { error } = await supabase.auth.resend({
+          type: 'signup',
+          email,
+          options: { emailRedirectTo: callbackUrl() },
+        });
+        if (error) throw authError(error);
       },
       onSessionChange(listener) {
         const { data } = supabase.auth.onAuthStateChange((_event, session) =>

@@ -1,15 +1,11 @@
 import { createContext, useContext } from 'react';
 import type { Session, User } from '@/api/schemas';
 
-/** Which flow an email code belongs to. */
-export type AuthMode = 'sign-in' | 'sign-up';
-
-export interface SendEmailCodeOptions {
-  /** "sign-in" refuses unknown emails; "sign-up" creates the account. */
-  mode: AuthMode;
-  /** Saved on a new account. */
-  firstName?: string;
-  lastName?: string;
+export interface SignUpDetails {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
 }
 
 export interface AuthContextValue {
@@ -21,12 +17,11 @@ export interface AuthContextValue {
   hasEntered: boolean;
   isLoading: boolean;
   continueAsGuest: () => void;
-  sendEmailCode: (email: string, options?: SendEmailCodeOptions) => Promise<void>;
-  verifyEmailCode: (
-    email: string,
-    code: string,
-    options?: SendEmailCodeOptions,
-  ) => Promise<Session>;
+  signIn: (email: string, password: string) => Promise<Session>;
+  /** Null when the student has to confirm their email first; a link is on its way. */
+  signUp: (details: SignUpDetails) => Promise<Session | null>;
+  /** Sends the sign-up confirmation email again. */
+  resendConfirmation: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 

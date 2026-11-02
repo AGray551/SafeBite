@@ -169,6 +169,8 @@ export function createMockClient({ account }: MockClientOptions = {}): SafeBiteA
         return delay(read<Session | null>(KEYS.session, null));
       },
       onSessionChange: () => () => {},
+      // Mock sign-ups are confirmed straight away, so there's nothing to resend.
+      resendConfirmation: async () => {},
     },
 
     halls: {

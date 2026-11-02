@@ -13,8 +13,9 @@ function renderWelcome(overrides: Partial<AuthContextValue> = {}) {
     hasEntered: false,
     isLoading: false,
     continueAsGuest: vi.fn(),
-    sendEmailCode: vi.fn(),
-    verifyEmailCode: vi.fn(),
+    signIn: vi.fn(),
+    signUp: vi.fn(),
+    resendConfirmation: vi.fn(),
     signOut: vi.fn(),
     ...overrides,
   };

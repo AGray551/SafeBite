@@ -18,13 +18,13 @@ An overview of the whole system: what runs where, how data flows, and where to f
                                           UC Dining scraper (planned)
 ```
 
-| Piece                  | Status   | What it does                                                                                   |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Web app (`web/`)       | Built    | Every screen students use. Runs entirely in the browser.                                       |
-| Supabase (`supabase/`) | Built    | Student accounts (email code), profiles, favorites, reports, immutable dining snapshots and alerts. |
-| Sample data            | Built    | Generated UC Dining fixture in `web/src/api/mock/realFixtures.ts`; regenerate it with `node scripts/generate-mock-fixtures.mjs` after replacing the checked-in export. |
-| Menu importer/collector | Ready for implementation | Loads the supplied seed export now; later collects UC Dining menus on a schedule. |
-| REST API               | Optional | The contract in [web/README.md](../web/README.md). Not needed if menus also go into Supabase.  |
+| Piece                   | Status                   | What it does                                                                                                                                                           |
+| ----------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web app (`web/`)        | Built                    | Every screen students use. Runs entirely in the browser.                                                                                                               |
+| Supabase (`supabase/`)  | Built                    | Student accounts (email + password, confirmed by email link), profiles, favorites, reports, immutable dining snapshots and alerts.                                     |
+| Sample data             | Built                    | Generated UC Dining fixture in `web/src/api/mock/realFixtures.ts`; regenerate it with `node scripts/generate-mock-fixtures.mjs` after replacing the checked-in export. |
+| Menu importer/collector | Ready for implementation | Loads the supplied seed export now; later collects UC Dining menus on a schedule.                                                                                      |
+| REST API                | Optional                 | The contract in [web/README.md](../web/README.md). Not needed if menus also go into Supabase.                                                                          |
 
 ## The web app
 
@@ -43,8 +43,8 @@ Routes are in `web/src/app/router.tsx`, and each screen is lazy-loaded into its 
 | Route                                              | Screen                                                             | Needs sign-in or guest mode |
 | -------------------------------------------------- | ------------------------------------------------------------------ | --------------------------- |
 | `/welcome`                                         | Welcome story and sign-up choices                                  | No                          |
-| `/sign-in`                                         | Request a one-time email code                                      | No                          |
-| `/verify-email`                                    | Enter the six-digit email code                                     | No                          |
+| `/sign-in`                                         | Sign in with email and password                                    | No                          |
+| `/verify-email`                                    | "Confirm your email" after sign-up, with resend                    | No                          |
 | `/auth/callback`, `/auth/error`                    | Magic-link fallback and expired-link recovery                      | No                          |
 | `/onboarding/allergies`, `severity`, `preferences` | Dietary profile setup                                              | Yes                         |
 | `/`                                                | Home                                                               | Yes                         |

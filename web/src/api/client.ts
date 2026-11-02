@@ -63,6 +63,8 @@ export interface SafeBiteApi {
      * Returns a function that stops listening.
      */
     onSessionChange(listener: (session: Session | null) => void): () => void;
+    /** Sends the sign-up confirmation email again. */
+    resendConfirmation(email: string): Promise<void>;
   };
   halls: {
     list(): Promise<DiningHall[]>;

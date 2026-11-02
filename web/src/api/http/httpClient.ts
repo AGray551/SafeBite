@@ -111,6 +111,9 @@ export function createHttpClient(
         return loadSession();
       },
       onSessionChange: () => () => {},
+      async resendConfirmation() {
+        throw new ApiError('Resending confirmation emails needs Supabase.', 400);
+      },
     },
     halls: {
       list: () => request('/halls', z.array(diningHallSchema)),

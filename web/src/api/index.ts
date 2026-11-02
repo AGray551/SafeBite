@@ -13,7 +13,8 @@
 import type { SafeBiteApi } from './client';
 import { createHttpClient } from './http/httpClient';
 import { createMockClient } from './mock/mockClient';
-import { createSupabase, createSupabaseApi } from './supabase/supabaseClient';
+import { createSupabaseApi } from './supabase/supabaseClient';
+import { supabase as sharedSupabase } from '@/lib/supabase';
 
 const env = import.meta.env;
 const baseUrl = env.VITE_API_BASE_URL;
@@ -21,10 +22,8 @@ const forceMock = env.VITE_USE_MOCK_API === 'true';
 
 export const usingMockApi = forceMock || !baseUrl;
 
-const supabase =
-  !forceMock && env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY
-    ? createSupabase(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY)
-    : null;
+// One Supabase client for the whole app, shared with sign-in (lib/supabase.ts).
+const supabase = forceMock ? null : sharedSupabase;
 
 const dining: SafeBiteApi = usingMockApi
   ? // Mock alerts follow whichever student is signed in to Supabase.

@@ -1,5 +1,3 @@
-import type { AuthMode } from './authContext';
-
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Where to send the student after signing in, from the guarded route that bounced them. */
@@ -8,8 +6,13 @@ export function returnPath(state: unknown): string {
   return from?.startsWith('/') ? from : '/';
 }
 
-/** The code-entry screen for an email code sent from the given flow. */
-export function verifyEmailPath(email: string, mode: AuthMode, next: string): string {
-  const params = new URLSearchParams({ email, mode, next });
+/** The "confirm your email" screen shown after sign-up. */
+export function confirmEmailPath(email: string, next: string): string {
+  const params = new URLSearchParams({ email, next });
   return `/verify-email?${params.toString()}`;
+}
+
+/** Finishes signing in: onboarding for new students, otherwise where they were going. */
+export function afterSignInPath(next: string): string {
+  return `/auth/callback?next=${encodeURIComponent(next)}`;
 }
