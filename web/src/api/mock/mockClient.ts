@@ -55,10 +55,45 @@ function findItem(itemId: string): MenuItem {
   return fixture;
 }
 
+// The sample menus come from a one-time export that covers only a couple of weeks.
+const MENUS_PER_SAMPLE_DATE = new Map<string, number>();
+for (const menu of MENU_FIXTURES) {
+  MENUS_PER_SAMPLE_DATE.set(menu.date, (MENUS_PER_SAMPLE_DATE.get(menu.date) ?? 0) + 1);
+}
+
+function weekday(dateKey: string): number {
+  return new Date(`${dateKey}T12:00:00Z`).getUTCDay();
+}
+
+/** The fullest sample date among `dates` (the earliest one on a tie). */
+function fullestDate(dates: string[]): string | undefined {
+  const count = (d: string) => MENUS_PER_SAMPLE_DATE.get(d) ?? 0;
+  return [...dates].sort((a, b) => count(b) - count(a) || a.localeCompare(b))[0];
+}
+
+/**
+ * Which sample date to serve for `date`. A date the export covers is served as is.
+ * Any other date (for example, today, once the export is out of date) gets the
+ * fullest sample day on the same weekday, or the fullest sample day overall when
+ * the export has none on that weekday. Menus keep their real `updatedAt`, so the
+ * app still says how old the data is.
+ */
+export function sampleDateFor(date: string): string {
+  if (MENUS_PER_SAMPLE_DATE.has(date)) return date;
+  const sampleDates = [...MENUS_PER_SAMPLE_DATE.keys()];
+  return (
+    fullestDate(sampleDates.filter((d) => weekday(d) === weekday(date))) ??
+    fullestDate(sampleDates) ??
+    date
+  );
+}
+
 function buildMenu(hallId: string, date: string, mealPeriod: Menu['mealPeriod']): Menu {
+  const sampleDate = sampleDateFor(date);
   return (
     MENU_FIXTURES.find(
-      (menu) => menu.hallId === hallId && menu.date === date && menu.mealPeriod === mealPeriod,
+      (menu) =>
+        menu.hallId === hallId && menu.date === sampleDate && menu.mealPeriod === mealPeriod,
     ) ?? {
       hallId,
       date,
@@ -199,9 +234,10 @@ export function createMockClient({ account }: MockClientOptions = {}): SafeBiteA
       get: async (itemId) => delay(findItem(itemId)),
       getMany: async (itemIds) => delay(ITEM_FIXTURES.filter((item) => itemIds.includes(item.id))),
       async search({ q, date, mealPeriod, hallId }) {
+        const sampleDate = sampleDateFor(date);
         const results = MENU_FIXTURES.filter(
           (menu) =>
-            menu.date === date &&
+            menu.date === sampleDate &&
             (!mealPeriod || menu.mealPeriod === mealPeriod) &&
             (!hallId || menu.hallId === hallId),
         )

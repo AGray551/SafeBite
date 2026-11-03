@@ -66,6 +66,8 @@ Screens never call `fetch` or Supabase directly. They use hooks from `web/src/ap
 | `VITE_API_BASE_URL` too                               | Supabase                                        | REST API                    |
 | `VITE_USE_MOCK_API=true`                              | Mock, whatever else is set                      | Mock                        |
 
+The mock sample data is a one-time UC Dining export covering 2026-10-19 to 2026-10-30. For any other date, such as today, the mock serves the fullest sample day on the same weekday (`sampleDateFor` in `web/src/api/mock/mockClient.ts`). Menus keep their real update time, so the app still marks them as possibly outdated.
+
 Every response is validated with the zod schemas in `web/src/api/schemas.ts`, which are also the app's TypeScript types. If the database or an API sends something unexpected, it fails clearly at that boundary instead of breaking a screen.
 
 Example: a signed-in student saves a favorite.

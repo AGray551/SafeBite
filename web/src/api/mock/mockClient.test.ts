@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMockClient } from './mockClient';
+import { createMockClient, sampleDateFor } from './mockClient';
 
 const api = createMockClient();
 
@@ -17,6 +17,27 @@ describe('mock API', () => {
     });
     expect(menu.items.map((i) => i.name)).toContain('Scrambled Egg');
     expect(menu.items.map((i) => i.name)).not.toContain('Grilled Chicken');
+  });
+
+  it('serves sample dates as they are', () => {
+    expect(sampleDateFor('2026-10-27')).toBe('2026-10-27');
+  });
+
+  it('serves the fullest sample day on the same weekday for dates the sample lacks', async () => {
+    // Tuesday, after the sample ends → Tuesday 2026-10-20, the fuller of its two Tuesdays.
+    expect(sampleDateFor('2026-11-03')).toBe('2026-10-20');
+    const menu = await api.menus.get('marketpointe', { date: '2026-11-03', mealPeriod: 'lunch' });
+    const sample = await api.menus.get('marketpointe', { date: '2026-10-20', mealPeriod: 'lunch' });
+    expect(menu.items.length).toBeGreaterThan(0);
+    expect(menu).toEqual(sample);
+    expect(await api.items.search({ q: 'vegan', date: '2026-11-03' })).toEqual(
+      await api.items.search({ q: 'vegan', date: '2026-10-20' }),
+    );
+  });
+
+  it('falls back to the fullest sample day when the sample has none on that weekday', () => {
+    // The sample has no Sundays.
+    expect(sampleDateFor('2026-11-08')).toBe('2026-10-19');
   });
 
   it('searches by name and dietary tag', async () => {
