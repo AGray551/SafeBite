@@ -10,7 +10,7 @@
   "scripts": {
     "collect": "node src/collect.mjs",
     "import": "node src/import.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "pg": "^8.23.1",
