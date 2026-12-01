@@ -59,7 +59,7 @@ UC Dining's `robots.txt` asks automated visitors not to crawl the site (`Disallo
 
 Someone with access to the Supabase project and the GitHub repository's settings does this once.
 
-1. **Apply the migrations** in `supabase/migrations/` to the team project, in filename order: `20261021234529_dining_data_pipeline.sql`, then `20261201150000_collector_runs.sql` (Supabase dashboard → SQL Editor → paste → Run). Then paste `supabase/tests/rls_check.sql` and run it. It should end with `RLS CHECK PASSED`.
+1. **Apply the migrations** in `supabase/migrations/` to the team project, in filename order: `20261201195850_dining_data_pipeline.sql`, then `20261201195915_collector_runs.sql` (Supabase dashboard → SQL Editor → paste → Run). Then paste `supabase/tests/rls_check.sql` and run it. It should end with `RLS CHECK PASSED`.
 2. **Get the database connection string.** In the Supabase dashboard, click **Connect** (top bar) → **Connection string** → **Session pooler**, and copy it. Replace `[YOUR-PASSWORD]` with the database password (Project Settings → Database; reset it there if nobody knows it).
    - Use the **session pooler** string, not "Direct connection". The direct address only works over IPv6, which GitHub's machines don't have.
    - This string gives full access to the database and skips row level security. Treat it like a password: never commit it, never put it in the web app.

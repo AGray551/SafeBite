@@ -7,7 +7,7 @@
 -- A failed run never deletes or empties menus: the previous snapshots stay
 -- in place, and this table is where the failure is recorded.
 --
--- Depends on 20261021234529_dining_data_pipeline.
+-- Depends on 20261201195850_dining_data_pipeline.
 
 create table public.collector_runs (
   id uuid primary key default gen_random_uuid(),

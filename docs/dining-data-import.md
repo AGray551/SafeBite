@@ -6,7 +6,7 @@ This is the implementation contract for loading the supplied UC Dining seed expo
 
 Use the combined export at `data/uc-dining/uc-dining-expanded-export.json`. The supplied 2026-10-19 export has SHA-256 `5b2ffba686378ef748bda2f4a51e6c68f0d22d9efc890e57cb8d99bd9a77b51c`, 21 locations, 56 snapshots, 22 populated snapshots, and 3,022 menu entries. Only Center Court, MarketPointe, and On The Green have observed entries; the other catalog locations must remain visible, but their menu state must not be fabricated.
 
-The schema is created by `supabase/migrations/20261021234529_dining_data_pipeline.sql`. Apply it with the existing migrations before an import. The importer uses a server-only credential; browsers receive no database write policy and never receive a service-role key.
+The schema is created by `supabase/migrations/20261201195850_dining_data_pipeline.sql`. Apply it with the existing migrations before an import. The importer uses a server-only credential; browsers receive no database write policy and never receive a service-role key.
 
 ## Import sequence
 

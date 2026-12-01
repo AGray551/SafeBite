@@ -20,8 +20,8 @@ Where SafeBite stands and what comes next. **Status as of 2026-11-02**, checked 
 | ---------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------- |
 | Accounts (email + password, email confirmation)                                          | Yes    | Three accounts created, confirmed and signed in.                                                          |
 | `dietary_profiles`, `favorites`, `reports` + RLS                                         | Yes    | Migration `20261019215226_student_accounts`. Profile saving verified live; favorites and reports not yet. |
-| `dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes`, `safety_alerts` | **No** | Migration `20261021234529_dining_data_pipeline` is in the repo but not applied.                           |
-| `collector_runs`                                                                          | **No** | Migration `20261201150000_collector_runs`; logs each collection.                                          |
+| `dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes`, `safety_alerts` | Yes    | Migration `20261201195850_dining_data_pipeline`, applied 2026-12-01. Empty until the first import.        |
+| `collector_runs`                                                                          | Yes    | Migration `20261201195915_collector_runs`, applied 2026-12-01; logs each collection.                      |
 | Importer for the UC Dining export                                                        | **No** | Built in [`collector/`](../collector/README.md); runs once the migrations are applied.                    |
 | Daily menu collector                                                                     | **No** | Built (`.github/workflows/collect-menus.yml`); needs the `SUPABASE_DB_URL` secret and a merge to `main`.  |
 
