@@ -15,6 +15,7 @@
  * Exit code: 0 when the run succeeded, 1 when it was partial or failed
  * (so a scheduled run that only half worked still shows up as a red X).
  */
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
@@ -37,9 +38,13 @@ if (source !== 'collector' && source !== 'seed') {
   process.exit(2);
 }
 
+// Locally, settings can live in collector/.env (git-ignored; copy .env.example).
+// In GitHub Actions they come from repository secrets instead.
+if (existsSync('.env')) process.loadEnvFile('.env');
+
 const connectionString = process.env.SUPABASE_DB_URL;
 if (!connectionString) {
-  console.error('SUPABASE_DB_URL is not set. See collector/README.md for where to find it.');
+  console.error('SUPABASE_DB_URL is not set. Put it in collector/.env or the environment; see collector/README.md.');
   process.exit(2);
 }
 
