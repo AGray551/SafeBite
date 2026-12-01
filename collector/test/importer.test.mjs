@@ -124,6 +124,20 @@ test('collection errors make the run partial but still import what arrived', asy
   assert.deepEqual(await one(db, `select errors from collector_runs`), errors);
 });
 
+test('a collection that got nothing is a failed run, and keeps existing menus', async () => {
+  const db = await createTestDatabase();
+  await runImport(db, collection('2026-12-01T10:00:00.000Z'), { source: 'collector' });
+  const nothing = {
+    schema_version: '1.1',
+    locations: [],
+    menus: [],
+    errors: [{ stage: 'directory', location_id: null, date: null, message: 'HTTP 503' }],
+  };
+  const result = await runImport(db, nothing, { source: 'collector' });
+  assert.equal(result.status, 'failed');
+  assert.equal(await one(db, 'select count(*)::int from menu_snapshots'), 1, 'old menus stay');
+});
+
 test('a bad file fails, saves nothing, and is still logged', async () => {
   const db = await createTestDatabase();
   const bad = collection('2026-12-01T10:00:00.000Z');

@@ -1,0 +1,82 @@
+# Collects UC Dining menus every morning and loads them into Supabase.
+#
+# What it does: starts a fresh Ubuntu machine, opens each dining hall's page
+# in headless Chromium, saves today's menu and the next 6 days', then imports
+# them (see collector/README.md). The raw responses are kept for 30 days as
+# a downloadable artifact on the run's page.
+#
+# Needs one repository secret, SUPABASE_DB_URL (Settings → Secrets and
+# variables → Actions). If a run fails or only partly works, the run turns
+# red and GitHub emails whoever last edited this file's schedule.
+#
+# Run it by hand: Actions tab → "Collect menus" → Run workflow.
+# Scheduled runs only happen from the default branch (main).
+
+name: Collect menus
+
+on:
+  schedule:
+    # 10:17 UTC = 5:17 AM EST / 6:17 AM EDT, before breakfast. Off the hour
+    # because GitHub delays runs scheduled exactly on the hour.
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days to collect, starting today (1–14)'
+        default: '7'
+      dry_run:
+        description: 'Import in a transaction and roll it back (saves nothing)'
+        type: boolean
+        default: false
+
+# Never run two collections at once.
+concurrency:
+  group: collect-menus
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: collector
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: collector/.nvmrc
+          cache: npm
+          cache-dependency-path: collector/package-lock.json
+
+      - run: npm ci
+
+      # Only the headless shell is needed, not a full desktop Chrome.
+      - run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Collect
+        id: collect
+        env:
+          DAYS: ${{ inputs.days || '7' }}
+        run: npm run collect -- --days "$DAYS"
+
+      # Runs even if collecting failed, so the failure is logged in
+      # collector_runs (the importer never deletes or empties menus).
+      - name: Import
+        if: ${{ !cancelled() && hashFiles('collector/out/collection.json') != '' }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: npm run import -- ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Keep the collected data
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: menus-${{ github.run_id }}
+          path: collector/out/
+          retention-days: 30
+          if-no-files-found: ignore

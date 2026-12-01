@@ -1,0 +1,33 @@
+# Tests the collector and importer on every change to them, to the database
+# migrations, or to the seed export. No browser or real database needed: the
+# tests use saved UC Dining responses and an in-process Postgres (PGlite).
+
+name: Collector
+
+on:
+  push:
+    branches: [main]
+    paths: ['collector/**', 'supabase/**', 'data/uc-dining/**', '.github/workflows/collector.yml']
+  pull_request:
+    paths: ['collector/**', 'supabase/**', 'data/uc-dining/**', '.github/workflows/collector.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: collector
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: collector/.nvmrc
+          cache: npm
+          cache-dependency-path: collector/package-lock.json
+
+      - run: npm ci
+      - run: npm test

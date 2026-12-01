@@ -399,7 +399,15 @@ export async function runImport(db, collection, { source, runUrl = null, dryRun 
     counts = null;
   }
 
-  const status = counts === null ? 'failed' : errors.length === 0 ? 'succeeded' : 'partial';
+  const menuCount = Array.isArray(anyCollection?.menus) ? anyCollection.menus.length : 0;
+  const status =
+    counts === null
+      ? 'failed'
+      : errors.length === 0
+        ? 'succeeded'
+        : menuCount === 0
+          ? 'failed' // the collector got nothing at all (site down, layout changed)
+          : 'partial';
   if (runId) {
     await db.query(
       `update public.collector_runs set
