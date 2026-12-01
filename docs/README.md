@@ -8,7 +8,8 @@
 | [Supabase setup](supabase-setup.md)         | Setting up the Supabase project itself (owner, one time); hosting later             |
 | [Authentication](authentication.md)         | Working on sign-in, sign-up, sessions or guest mode                                 |
 | [Database](database.md)                     | Looking up what's stored where, or changing the schema                              |
-| [Dining data import](dining-data-import.md) | Building the importer that loads UC Dining data into Supabase                       |
+| [Dining data import](dining-data-import.md) | The rules for loading UC Dining data into Supabase                                  |
+| [Menu collector](../collector/README.md)    | Setting up, running or fixing the daily menu collection                             |
 | [Row level security](rls.md)                | How access to each table is enforced, adding a table safely, running the RLS check  |
 | [Security](security.md)                     | How student data is kept private, what was verified, open items                     |
 

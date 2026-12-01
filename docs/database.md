@@ -46,7 +46,23 @@ Incorrect-information reports for the SafeBite team to review (in the dashboard'
 
 ### Dining data and safety alerts
 
-`dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes` and `safety_alerts` are created by the `dining_data_pipeline` migration, which is **not yet applied to the team project** (see [roadmap.md](roadmap.md)). Dining snapshots are append-only, source provenance is retained, and only the server-side importer can write them. Students may read public dining data and only their own safety alerts. The full seed-import and live-collector contract is in [dining-data-import.md](dining-data-import.md).
+`dining_locations`, `menu_snapshots`, `menu_items`, `menu_item_changes` and `safety_alerts` are created by the `dining_data_pipeline` migration, which is **not yet applied to the team project** (see [roadmap.md](roadmap.md)). Dining snapshots are append-only, source provenance is retained, and only the server-side importer can write them. Students may read public dining data and only their own safety alerts. The full seed-import and live-collector contract is in [dining-data-import.md](dining-data-import.md); the collector that implements it is in [`collector/`](../collector/README.md).
+
+### `collector_runs`
+
+One row per collection/import run, written by the importer (migration `collector_runs`, also not yet applied). Anyone can read it, so the app can show when menus were last refreshed; nobody can write it through the API.
+
+| Column                                                           | Type          | Notes                                                                                  |
+| ---------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------- |
+| `id`                                                             | `uuid`        |                                                                                        |
+| `started_at`, `finished_at`                                      | `timestamptz` | `finished_at` is null while running                                                    |
+| `status`                                                         | `text`        | `running`, `succeeded`, `partial` (some halls/dates failed) or `failed` (nothing saved) |
+| `source`                                                         | `text`        | `collector` or `seed`                                                                  |
+| `collected_at`                                                   | `timestamptz` | When the data was fetched from UC Dining                                               |
+| `service_dates`                                                  | `jsonb`       | Menu dates the run covered                                                             |
+| `snapshots_inserted`, `snapshots_unchanged`, `items_inserted`, … | `integer`     | What the run did; unchanged menus aren't stored again                                  |
+| `errors`                                                         | `jsonb`       | `[{ stage, location_id, date, message }]`                                              |
+| `run_url`                                                        | `text`        | The GitHub Actions run, when there is one                                              |
 
 ## Who can access what
 
@@ -57,6 +73,9 @@ Every table has row level security (RLS) on. In short:
 | `dietary_profiles` | Read, create, update, delete own row | Nothing                        |
 | `favorites`        | Read, add, remove own rows           | Nothing                        |
 | `reports`          | Send as themselves; read own reports | Send anonymously; read nothing |
+| Dining tables      | Read                                 | Read                           |
+| `safety_alerts`    | Read own; mark own as read           | Nothing                        |
+| `collector_runs`   | Read                                 | Read                           |
 
 The exact policies, why they're written that way, and how to test them are in [rls.md](rls.md).
 

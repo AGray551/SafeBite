@@ -14,8 +14,9 @@ An overview of the whole system: what runs where, how data flows, and where to f
 │                                ▼     │
 │      sample menus (mock) ◀── or ──▶ REST API (planned, VITE_API_BASE_URL)
 └──────────────────────────────────────┘          ▲
-                                                   │ writes menus (planned)
-                                          UC Dining scraper (planned)
+                                                   │ writes menus daily (collector/)
+                                   Menu collector, GitHub Actions, 10:17 UTC daily
+                                   (headless browser → ucdining.sodexomyway.com)
 ```
 
 | Piece                   | Status                      | What it does                                                                                                                                                           |
@@ -24,7 +25,7 @@ An overview of the whole system: what runs where, how data flows, and where to f
 | Supabase (`supabase/`)  | Built (live)                | Student accounts (email + password, confirmed by email link), dietary profiles, favorites and reports.                                                                 |
 | Dining data in Supabase | Schema written, not applied | Dining locations, menu snapshots, items, item changes and safety alerts (`dining_data_pipeline` migration).                                                            |
 | Sample data             | Built                       | Generated UC Dining fixture in `web/src/api/mock/realFixtures.ts`; regenerate it with `node scripts/generate-mock-fixtures.mjs` after replacing the checked-in export. |
-| Menu importer/collector | Ready for implementation    | Loads the supplied seed export now; later collects UC Dining menus on a schedule.                                                                                      |
+| Menu collector (`collector/`) | Built, not yet live   | Collects the coming week's menus every morning and imports them, plus the seed export. Waits on the dining migration and a `SUPABASE_DB_URL` secret. See [collector/README.md](../collector/README.md). |
 | REST API                | Optional                    | The contract in [web/README.md](../web/README.md). Not needed if menus also go into Supabase.                                                                          |
 
 ## The web app
@@ -94,7 +95,7 @@ The core rule lives in one tested function, `assess()` in `web/src/features/safe
 
 ### Safety alerts
 
-When a scrape adds an allergen to an item, students who avoid that allergen or saved that item get an alert. Until the scraper exists, the mock produces these alerts from items flagged in the sample data (`computeAlerts` in `web/src/api/mock/mockClient.ts`), checked against the signed-in student's real profile and favorites.
+When a new collection of a menu declares an allergen an item didn't declare before, the importer creates a `safety_alerts` row for every student whose dietary profile avoids that allergen ([collector/README.md](../collector/README.md#data-rules-it-keeps)). Alerts for *saved* items aren't sent yet, because favorites point at per-snapshot item ids. Until the app reads alerts from Supabase, the mock produces these alerts from items flagged in the sample data (`computeAlerts` in `web/src/api/mock/mockClient.ts`), checked against the signed-in student's real profile and favorites.
 
 ## Accounts and data
 
@@ -112,4 +113,5 @@ Details: [authentication.md](authentication.md) for sign-in, [database.md](datab
 
 - `npm test` runs Vitest. The safety rules, the mock API, the Supabase row conversions, the main UI components and the color contrast of every theme have tests.
 - CI (`.github/workflows/web.yml`) runs lint, format check, typecheck, tests and a production build on every pull request that touches `web/`.
+- CI (`.github/workflows/collector.yml`) runs the collector's tests, which apply every migration to an in-process Postgres and run the RLS check, on every change to `collector/`, `supabase/` or the seed export.
 - Database access rules are checked with [`supabase/tests/rls_check.sql`](../supabase/tests/rls_check.sql), run in the Supabase SQL Editor; see [rls.md](rls.md#checking-it).
