@@ -1,0 +1,587 @@
+{
+  "composition": {
+    "subject": {
+      "regions": [
+        {
+          "fragments": [
+            {
+              "template": {
+                "id": "tcm:17-302-32",
+                "uniqueId": "5d46b9b5-b744-4a93-befd-fdce4618e229",
+                "type": "Card",
+                "content": {}
+              },
+              "id": "17-33232_17-302-32",
+              "uniqueId": "06ae4433-abff-4e65-9abf-e0bab8fdcb68",
+              "type": "Location",
+              "content": {
+                "main": {
+                  "slug": "center-court",
+                  "name": "Center Court",
+                  "description": "Center Court is an expansive all-you-care-to-eat facility that boasts over a dozen unique dining destinations to feed hungry Bearcats. Enjoy favorites like pizza, handhelds, Indian cuisine from Choolaah, and made-to-order handcrafted sandwiches to an expansive salad bar, homemade soups and indulgent desserts. Simple Servings at CenterCourt provides safe and appetizing food choices for our guests with food allergies or gluten intolerance. All foods served at this station are prepared with ingredients that do not contain 8 of the top 9 allergens, plus gluten.",
+                  "latLong": {
+                    "latitude": 39.1322845,
+                    "longitude": -84.5155814
+                  },
+                  "address": {
+                    "name": "Center Court - Campus Recreation Center",
+                    "street": "2810 Woodside Drive",
+                    "city": "Cincinnati",
+                    "state": "OH",
+                    "postalCode": "45219"
+                  },
+                  "media": {
+                    "id": "17-33735",
+                    "uniqueId": "c380ab35-9bf9-4a98-ac98-2369b561ac55",
+                    "type": "Multimedia",
+                    "content": {
+                      "main": {
+                        "type": "Image",
+                        "uri": "/web/en-us/media/center-court_tcm17-33735.png",
+                        "mimeType": "image/png"
+                      },
+                      "metadata": {
+                        "alt": "Center Court Logo",
+                        "tags": []
+                      }
+                    }
+                  },
+                  "links": [],
+                  "menus": [
+                    {
+                      "id": "17-40045",
+                      "uniqueId": "99dcb386-cfe9-4e65-b4e4-cd994271edc9",
+                      "type": "Menu",
+                      "content": {
+                        "main": {
+                          "name": "Center Court Dining Menu",
+                          "link": {
+                            "uri": "/en-us/locations/center-court"
+                          },
+                          "sections": [
+                            {
+                              "groups": [
+                                {
+                                  "items": [
+                                    {
+                                      "price": 0,
+                                      "allergens": [],
+                                      "isVegan": false,
+                                      "isVegetarian": false,
+                                      "isMindful": false,
+                                      "isSwell": false,
+                                      "sizes": [],
+                                      "addons": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "allergenwarningtitle": "Allergen Warning",
+                          "allergendescription": "All products from our catalogue may contain or be prepared with equipment that is also used to prepare products containing wheat, soy, milk, eggs, peanuts, tree nuts, fish, shellfish and gluten. Please contact us before ordering if you have any questions about any of our selections."
+                        },
+                        "metadata": {
+                          "locationId": "38364002",
+                          "menuId": "150665"
+                        }
+                      }
+                    }
+                  ],
+                  "openingHours": {
+                    "standardHours": [
+                      {
+                        "days": [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "10",
+                              "minute": "30",
+                              "period": "AM"
+                            },
+                            "finishTime": {
+                              "hour": "04",
+                              "minute": "30",
+                              "period": "PM"
+                            },
+                            "label": "Lunch"
+                          },
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "04",
+                              "minute": "30",
+                              "period": "PM"
+                            },
+                            "finishTime": {
+                              "hour": "08",
+                              "minute": "00",
+                              "period": "PM"
+                            },
+                            "label": "Dinner"
+                          },
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "08",
+                              "minute": "00",
+                              "period": "PM"
+                            },
+                            "finishTime": {
+                              "hour": "10",
+                              "minute": "00",
+                              "period": "PM"
+                            },
+                            "label": "Late Night"
+                          }
+                        ]
+                      },
+                      {
+                        "days": [
+                          "Saturday",
+                          "Sunday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false"
+                          }
+                        ]
+                      }
+                    ],
+                    "seasonalHours": [
+                      {
+                        "from": "2026-11-25T00:00:00Z",
+                        "to": "2026-11-29T23:59:59Z",
+                        "openingHours": [
+                          {
+                            "days": [
+                              "Wednesday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "startTime": {
+                                  "hour": "10",
+                                  "minute": "30",
+                                  "period": "AM"
+                                },
+                                "finishTime": {
+                                  "hour": "04",
+                                  "minute": "00",
+                                  "period": "PM"
+                                },
+                                "label": "Lunch"
+                              }
+                            ]
+                          },
+                          {
+                            "days": [
+                              "Thursday",
+                              "Friday",
+                              "Saturday",
+                              "Sunday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "label": "Thanksgiving Break:"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "link": {
+                    "label": "Center Court",
+                    "uri": "/locations/center-court",
+                    "media": null
+                  }
+                },
+                "metadata": {
+                  "tags": [],
+                  "categories": [
+                    {
+                      "id": "17-31484",
+                      "uniqueId": "f9be234a-4813-4b4c-adcd-1b572ffe3a6d",
+                      "type": "Category",
+                      "content": {
+                        "main": {
+                          "slug": "resident-dining",
+                          "title": "Resident Dining Halls",
+                          "links": []
+                        },
+                        "metadata": {
+                          "tags": [
+                            {
+                              "key": "locations",
+                              "value": "Locations",
+                              "children": [],
+                              "id": "tcm:17-1137-1024",
+                              "uniqueId": "01b85949-f49a-4344-a39b-34c813c9011a",
+                              "type": "",
+                              "content": {}
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "locationid": 0
+                }
+              }
+            },
+            {
+              "template": {
+                "id": "tcm:17-302-32",
+                "uniqueId": "9e873430-1124-44be-9871-1e79f1255e1a",
+                "type": "Card",
+                "content": {}
+              },
+              "id": "17-33236_17-302-32",
+              "uniqueId": "401b50e8-0c95-4f1d-b30d-c578d7fbfe81",
+              "type": "Location",
+              "content": {
+                "main": {
+                  "slug": "Bearcats Social",
+                  "name": "Bearcat Social",
+                  "description": "Bearcats Social, located in TUC offers both a grab and go style meal or a hot meal to go.\r\n\r\n\r\nBABB (Bad-Ass Breakfast Burritos) - Satisfy your early-morning or late-night cravings with burritos packed with premium meats, crispy potatoes, cheese, and eggs, all wrapped in a soft tortilla. Top it off with our addictive sauces for a truly satisfying meal.\r\n\r\nCincyXSeoul - Get ready for a flavor-packed journey from Cincinnati to Seoul with CincyxSeoul, 513 Culinary\u2019s newest Korean Fried Chicken! Enjoy crispy, craveable chicken tossed in bold Korean-inspired sauces and unforgettable flavors. CincyxSeoul brings Seoul\u2019s street food energy straight to campus.",
+                  "latLong": {
+                    "latitude": 39.1317642,
+                    "longitude": -84.520298
+                  },
+                  "address": {
+                    "name": "Bearcat Social - Tangeman University Center",
+                    "street": "2701 Bearcat Way",
+                    "city": "Cincinnati",
+                    "state": "OH",
+                    "postalCode": "45221"
+                  },
+                  "media": {
+                    "id": "17-33597",
+                    "uniqueId": "ffa95fca-bb09-44bf-bf1c-4b449629a67e",
+                    "type": "Multimedia",
+                    "content": {
+                      "main": {
+                        "type": "Image",
+                        "uri": "/web/en-us/media/Untitled%20%287%29_tcm17-33597.png",
+                        "mimeType": "image/png"
+                      },
+                      "metadata": {
+                        "alt": "Bearcats Cafe logo",
+                        "tags": []
+                      }
+                    }
+                  },
+                  "links": [],
+                  "menus": [],
+                  "openingHours": {
+                    "standardHours": [
+                      {
+                        "days": [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "10",
+                              "minute": "30",
+                              "period": "AM"
+                            },
+                            "finishTime": {
+                              "hour": "04",
+                              "minute": "30",
+                              "period": "PM"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "days": [
+                          "Saturday",
+                          "Sunday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false"
+                          }
+                        ]
+                      }
+                    ],
+                    "seasonalHours": [
+                      {
+                        "from": "2026-11-25T00:00:00Z",
+                        "to": "2026-11-29T23:59:59Z",
+                        "openingHours": [
+                          {
+                            "days": [
+                              "Wednesday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "startTime": {
+                                  "hour": "10",
+                                  "minute": "30",
+                                  "period": "AM"
+                                },
+                                "finishTime": {
+                                  "hour": "02",
+                                  "minute": "00",
+                                  "period": "PM"
+                                },
+                                "label": "Thanksgiving Break"
+                              }
+                            ]
+                          },
+                          {
+                            "days": [
+                              "Thursday",
+                              "Friday",
+                              "Saturday",
+                              "Sunday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "label": "Thanksgiving Break"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "link": {
+                    "label": "Bearcat Social",
+                    "uri": "/locations/Bearcats Social",
+                    "media": null
+                  }
+                },
+                "metadata": {
+                  "tags": [],
+                  "categories": [
+                    {
+                      "id": "17-34062",
+                      "uniqueId": "6b1a768f-4310-4ff3-838a-3c26e346d6df",
+                      "type": "Category",
+                      "content": {
+                        "main": {
+                          "slug": "cafes",
+                          "title": "Caf\u00e9s",
+                          "links": []
+                        },
+                        "metadata": {
+                          "tags": []
+                        }
+                      }
+                    }
+                  ],
+                  "locationid": 0
+                }
+              }
+            },
+            {
+              "template": {
+                "id": "tcm:17-302-32",
+                "uniqueId": "4a8cab5c-d12f-42de-9993-fd3f550dc5a9",
+                "type": "Card",
+                "content": {}
+              },
+              "id": "17-32454_17-302-32",
+              "uniqueId": "c991896a-8d0f-400d-b23f-6cfa49b80ae0",
+              "type": "Location",
+              "content": {
+                "main": {
+                  "slug": "pei-wei",
+                  "name": "Pei Wei",
+                  "description": "Pei Wei at Tangeman University Center offers authentic, Asian-inspired cuisine without compromising on quality or convenience.",
+                  "latLong": {
+                    "latitude": 39.13193695,
+                    "longitude": -84.51726473
+                  },
+                  "address": {
+                    "name": "Pei Wei - Tangeman University Center",
+                    "street": "2701 Bearcat Way",
+                    "city": "Cincinnati",
+                    "state": "OH",
+                    "postalCode": "45221",
+                    "country": "USA"
+                  },
+                  "media": {
+                    "id": "17-34061",
+                    "uniqueId": "69e8936d-e477-4f69-aaf1-48e12ab34b35",
+                    "type": "Multimedia",
+                    "content": {
+                      "main": {
+                        "type": "Image",
+                        "uri": "/web/en-us/media/pei-wei_tcm17-34061.png",
+                        "mimeType": "image/png"
+                      },
+                      "metadata": {
+                        "alt": "black round logo",
+                        "tags": []
+                      }
+                    }
+                  },
+                  "links": [],
+                  "telephone": "5135562835",
+                  "menus": [],
+                  "openingHours": {
+                    "standardHours": [
+                      {
+                        "days": [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "10",
+                              "minute": "30",
+                              "period": "AM"
+                            },
+                            "finishTime": {
+                              "hour": "06",
+                              "minute": "00",
+                              "period": "PM"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "days": [
+                          "Friday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false",
+                            "startTime": {
+                              "hour": "10",
+                              "minute": "30",
+                              "period": "AM"
+                            },
+                            "finishTime": {
+                              "hour": "05",
+                              "minute": "00",
+                              "period": "PM"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "days": [
+                          "Saturday",
+                          "Sunday"
+                        ],
+                        "hours": [
+                          {
+                            "allDay": "false"
+                          }
+                        ]
+                      }
+                    ],
+                    "seasonalHours": [
+                      {
+                        "from": "2026-11-25T00:00:00Z",
+                        "to": "2026-11-29T23:59:59Z",
+                        "openingHours": [
+                          {
+                            "days": [
+                              "Wednesday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "startTime": {
+                                  "hour": "10",
+                                  "minute": "30",
+                                  "period": "AM"
+                                },
+                                "finishTime": {
+                                  "hour": "02",
+                                  "minute": "00",
+                                  "period": "PM"
+                                },
+                                "label": "Thanksgiving Break:"
+                              }
+                            ]
+                          },
+                          {
+                            "days": [
+                              "Thursday",
+                              "Friday",
+                              "Saturday",
+                              "Sunday"
+                            ],
+                            "hours": [
+                              {
+                                "allDay": "false",
+                                "label": "Thanksgiving Break:"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "link": {
+                    "label": "Pei Wei",
+                    "uri": "/locations/pei-wei",
+                    "media": null
+                  }
+                },
+                "metadata": {
+                  "tags": [],
+                  "categories": [
+                    {
+                      "id": "17-33237",
+                      "uniqueId": "1f82167f-98b2-4221-ac97-e3bcbc514aa5",
+                      "type": "Category",
+                      "content": {
+                        "main": {
+                          "slug": "retail-dining",
+                          "title": "Retail Dining",
+                          "links": []
+                        },
+                        "metadata": {
+                          "tags": [
+                            {
+                              "key": "locations",
+                              "value": "Locations",
+                              "children": [],
+                              "id": "tcm:17-1137-1024",
+                              "uniqueId": "8b20e8ee-9996-4a32-a32d-1ff797d50433",
+                              "type": "",
+                              "content": {}
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "locationid": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
