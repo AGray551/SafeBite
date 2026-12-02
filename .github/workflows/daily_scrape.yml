@@ -22,16 +22,18 @@ jobs:
           python-version: "3.11"
 
       - name: Install Playwright & Chromium
+        working-directory: ./Scraper/Scraper
         run: |
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
       - name: Run menu scraper
-        run: xvfb-run --auto-servernum python scrape_menus_clean.py
+        working-directory: ./Scraper/Scraper
+        run: xvfb-run --auto-servernum python scrape_uc.py
 
       - name: Commit and push updated JSON
         run: |
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
-          git add uc_daily_menus_clean.json
+          git add "Scraper/Scraper/*.json"
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update daily UC dining menus" && git push)
