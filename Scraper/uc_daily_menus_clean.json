@@ -1,133 +1,3358 @@
-import asyncio
-import json
-from datetime import datetime
-from playwright.async_api import async_playwright
-
-DINING_LOCATIONS = [
-    {"name": "Center Court", "slug": "center-court"},
-    {"name": "On The Green", "slug": "on-the-green"},
-    {"name": "MarketPointe", "slug": "marketpointe"},
-    {"name": "Stadium View Cafe", "slug": "stadium-view-cafe"}
-]
-
-MEAL_PERIODS = ["Breakfast", "Lunch", "Dinner"]
-
-async def scrape_all_menus():
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=False,
-            args=["--disable-blink-features=AutomationControlled"]
-        )
-        context = await browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            viewport={"width": 1280, "height": 800}
-        )
-        page = await context.new_page()
-
-        host = "ucdining" + "." + "sodexomyway" + "." + "com"
-        output = {
-            "scraped_at": datetime.now().isoformat(),
-            "menu_date": datetime.now().strftime("%Y-%m-%d"),
-            "locations": []
-        }
-
-        for loc in DINING_LOCATIONS:
-            target_url = f"https://{host}/en-us/locations/{loc['slug']}"
-            print(f"\nScraping {loc['name']} ({target_url})...")
-            await page.goto(target_url, wait_until="domcontentloaded")
-            await page.wait_for_timeout(5000)
-
-            # Automatically dismiss the OneTrust cookie banner if it pops up
-            try:
-                accept_btn = page.locator("#onetrust-accept-btn-handler, button:has-text('Accept All'), button:has-text('Accept Cookies')")
-                if await accept_btn.count() > 0:
-                    await accept_btn.first.click(timeout=3000)
-                    print("  Dismissed cookie banner.")
-                    await page.wait_for_timeout(2000)
-            except Exception:
-                pass
-
-            location_entry = {
-                "location_name": loc["name"],
-                "url": target_url,
-                "meals": {}
+{
+    "scraped_at": "2026-12-02T15:39:35.720715",
+    "menu_date": "2026-12-02",
+    "locations": [
+        {
+            "location_name": "On The Green",
+            "category": "Resident Dining",
+            "building": "On The Green - Marian Spencer Hall",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/on-the-green",
+            "meals": {
+                "Breakfast": [
+                    {
+                        "item_name": "Classic Blueberry Muffin",
+                        "calories": 113,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Banana Yogurt Coffee Cake",
+                        "calories": 373,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Scrambled Eggs",
+                        "calories": 189,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Scrambled Tofu",
+                        "calories": 97,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Home Fries with Caramelized Onions",
+                        "calories": 182,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Turkey Sausage Links",
+                        "calories": 91,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Croissant",
+                        "calories": 240,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Saut\u00e9ed Peppers and Onions",
+                        "calories": 20,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Italian Roasted Sausage",
+                        "calories": 83,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Two Buttermilk Pancakes",
+                        "calories": 227,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Have a Nice Day",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Oatmeal",
+                        "calories": 116,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ],
+                "Lunch": [
+                    {
+                        "item_name": "Cream Cheese Swirl Brownie",
+                        "calories": 303,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Vanilla Pudding",
+                        "calories": 168,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Brussels Sprouts & Citrus Salad",
+                        "calories": 57,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Balsamic Farfalle Pasta Salad",
+                        "calories": 135,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Greek Vinaigrette",
+                        "calories": 43,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Ground Turkey, Taco Seasoned",
+                        "calories": 66,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Sweet Potato and Green Chile Hash",
+                        "calories": 173,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Steamed Aztec Corn",
+                        "calories": 63,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Guacamole",
+                        "calories": 18,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chipotle Lime Crema",
+                        "calories": 31,
+                        "allergens": [
+                            "eggs",
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Minced Cilantro",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Reduced Sodium Vegetarian Refried Beans",
+                        "calories": 77,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Vegetable Fried Rice",
+                        "calories": 86,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "White Rice",
+                        "calories": 187,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Vegetable Egg Rolls",
+                        "calories": 192,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Teriyaki Pork Stir Fry",
+                        "calories": 428,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "shellfish",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Teriyaki Tofu Stir Fry",
+                        "calories": 357,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Lemon & Parsley Smashed Fingerling",
+                        "calories": 221,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Steamed Broccoli",
+                        "calories": 30,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Traditional Rotisserie Chicken",
+                        "calories": 354,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Italian Sausage on Baguette",
+                        "calories": 505,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Cheeseburger On Bun",
+                        "calories": 450,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Grilled Garlic Chicken Sandwich",
+                        "calories": 299,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "French Fries",
+                        "calories": 228,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Lettuce",
+                        "calories": 2,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Tomato",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Fresh Red Onions",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Dill Pickle Chip",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheese Pizza",
+                        "calories": 219,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pepperoni Pizza",
+                        "calories": 243,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Roasted Mushroom Pizza",
+                        "calories": 277,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Three Mushroom Barley Soup",
+                        "calories": 58,
+                        "allergens": [
+                            "gluten"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "White Dinner Roll",
+                        "calories": 79,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Salt Dusted Deli Chips",
+                        "calories": 102,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Alfredo Sauce",
+                        "calories": 174,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Blush Cream Sauce",
+                        "calories": 77,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Button Mushrooms",
+                        "calories": 42,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Baked Garlic Breadstick",
+                        "calories": 86,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Blanched Broccoli Florets",
+                        "calories": 40,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Tricolor Rotini Pasta",
+                        "calories": 412,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ],
+                "Dinner": [
+                    {
+                        "item_name": "White Cupcake with Vanilla Icing",
+                        "calories": 209,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Apple Raisin Crisp",
+                        "calories": 133,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Brazilian Pork",
+                        "calories": 195,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Brazilian Rice",
+                        "calories": 128,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Vegetables",
+                        "calories": 29,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Charred Lemon Chimichurri Sauce",
+                        "calories": 41,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Diced Red Pepper",
+                        "calories": 2,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Herbed Grilled Chicken Thigh",
+                        "calories": 231,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Roasted Vegetable Ratatouille Salad",
+                        "calories": 51,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Sweet Potatoes",
+                        "calories": 111,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Corn O'Brien",
+                        "calories": 55,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fried Chicken Tenders",
+                        "calories": 90,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Black Bean Burger",
+                        "calories": 259,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Crinkle Cut French Fries",
+                        "calories": 182,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pepperoni Duo Pizza",
+                        "calories": 245,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Roasted Vegetable Pizza",
+                        "calories": 258,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Italian Wedding Soup",
+                        "calories": 148,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "BLT Sandwich",
+                        "calories": 359,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Marinara Sauce",
+                        "calories": 59,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Alfredo Sauce",
+                        "calories": 192,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Bow Tie Noodles",
+                        "calories": 387,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ]
             }
-            seen_in_previous_tabs = set()
-
-            for meal in MEAL_PERIODS:
-                try:
-                    meal_tab = page.get_by_role("tab", name=meal, exact=False)
-                    if await meal_tab.count() == 0:
-                        meal_tab = page.get_by_text(meal, exact=True)
-                    if await meal_tab.count() > 0:
-                        await meal_tab.first.click()
-                        await page.wait_for_timeout(3000)
-                except Exception:
-                    pass
-
-                raw_items = await page.evaluate("""() => {
-                    const DIETARY_KEYWORDS = new Set(['vegan', 'vegetarian', 'plantbased', 'mindful', 'halal', 'kosher', 'gluten-free']);
-                    const extracted = [];
-                    const itemNodes = document.querySelectorAll('[class*="menu-item"], [class*="MenuItem"], tr, li');
-
-                    itemNodes.forEach(node => {
-                        const text = node.innerText ? node.innerText.trim() : '';
-                        if (!text || text.length < 3 || text.length > 350) return;
-
-                        const calMatch = text.match(/(\\d{1,4})\\s*(?:cal|kcal|calories)/i);
-                        if (!calMatch) return;
-
-                        const lines = text.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean);
-                        const itemName = lines[0];
-                        const calories = parseInt(calMatch[1], 10);
-
-                        const allergens = new Set();
-                        const dietary = new Set();
-
-                        node.querySelectorAll('img[alt], [aria-label], [title], [class*="allergen"], [class*="dietary"]').forEach(el => {
-                            const rawLabel = el.getAttribute('alt') || el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText;
-                            if (!rawLabel) return;
-                            const clean = rawLabel.trim();
-                            const lower = clean.toLowerCase();
-
-                            if (lower.startsWith('select ') || clean.length <= 1 || clean.length >= 35) return;
-
-                            if (DIETARY_KEYWORDS.has(lower)) {
-                                dietary.add(lower);
-                            } else {
-                                allergens.add(lower);
-                            }
-                        });
-
-                        if (!extracted.some(e => e.item_name === itemName && e.calories === calories)) {
-                            extracted.push({
-                                item_name: itemName,
-                                calories: calories,
-                                allergens: Array.from(allergens).sort(),
-                                dietary_tags: Array.from(dietary).sort()
-                            });
-                        }
-                    });
-                    return extracted;
-                }""")
-
-                unique_items = []
-                for item in raw_items:
-                    key = (item["item_name"], item["calories"])
-                    if key not in seen_in_previous_tabs:
-                        seen_in_previous_tabs.add(key)
-                        unique_items.append(item)
-
-                location_entry["meals"][meal] = unique_items
-                print(f"  {meal}: {len(unique_items)} items")
-
-            output["locations"].append(location_entry)
-
-        with open("uc_daily_menus_clean.json", "w", encoding="utf-8") as f:
-            json.dump(output, f, indent=4)
-
-        print("\nDone! Saved clean menu data to uc_daily_menus_clean.json")
-        await browser.close()
-
-if __name__ == "__main__":
-    asyncio.run(scrape_all_menus())
+        },
+        {
+            "location_name": "Center Court",
+            "category": "Resident Dining",
+            "building": "Center Court - Campus Recreation Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/center-court",
+            "meals": {
+                "Lunch": [
+                    {
+                        "item_name": "Two Carnival Cookies",
+                        "calories": 217,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Two Chocolate Chip Cookies",
+                        "calories": 227,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Blondie Bar",
+                        "calories": 256,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Buttermilk Ranch Dressing",
+                        "calories": 88,
+                        "allergens": [
+                            "eggs",
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Craisins",
+                        "calories": 92,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Crispy Fried Onions",
+                        "calories": 88,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Low Fat Strawberry Yogurt",
+                        "calories": 18,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Parfait Pro Lowfat Vanilla Yogurt",
+                        "calories": 20,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Oats, Honey & Almonds Simply Granola",
+                        "calories": 11,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Lemon Basil Vinaigrette",
+                        "calories": 333,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cajun Turkey Breast",
+                        "calories": 92,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Blackened Tofu",
+                        "calories": 141,
+                        "allergens": [
+                            "gluten",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sauteed Yellow Squash & Zucchini",
+                        "calories": 86,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cajun BBQ Sauce",
+                        "calories": 36,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chives",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Candied Sweet Potatoes",
+                        "calories": 184,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sour Cream",
+                        "calories": 28,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Baked Potato",
+                        "calories": 114,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Green Onions",
+                        "calories": 3,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Real Bacon Bits",
+                        "calories": 36,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Beef and Bean Chili",
+                        "calories": 49,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Shredded Cheddar Cheese",
+                        "calories": 111,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Carolina Pulled Beef BBQ",
+                        "calories": 164,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Carolina BBQ Sauce",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Corn",
+                        "calories": 74,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Blue Ribbon Slaw",
+                        "calories": 17,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Simply Smashed Red Potatoes",
+                        "calories": 106,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheeseburger On Bun",
+                        "calories": 450,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Black Bean Burger",
+                        "calories": 259,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Grilled Garlic Chicken Sandwich",
+                        "calories": 299,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Lettuce",
+                        "calories": 2,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Tomato",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Fresh Red Onions",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Dill Pickle Chip",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheese Quesadilla",
+                        "calories": 325,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chicken & Cheese Quesadilla",
+                        "calories": 396,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Pepperoni Pizza",
+                        "calories": 243,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Cheese Pizza",
+                        "calories": 219,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "BLT Pizza",
+                        "calories": 247,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Have a Nice Day",
+                        "calories": 0,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Italian Wedding Soup",
+                        "calories": 148,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Three Mushroom Barley Soup",
+                        "calories": 58,
+                        "allergens": [
+                            "gluten"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "White Dinner Roll",
+                        "calories": 79,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sea Salt Dusted Deli Chips",
+                        "calories": 102,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Garden Pasta Salad",
+                        "calories": 73,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Tuna Salad",
+                        "calories": 236,
+                        "allergens": [
+                            "eggs",
+                            "fish"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Chicken Salad",
+                        "calories": 311,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Country-Style Potato Salad",
+                        "calories": 110,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Egg Salad",
+                        "calories": 208,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Creamy Coleslaw",
+                        "calories": 172,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Extra Firm Tofu",
+                        "calories": 29,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Marinara Sauce",
+                        "calories": 59,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Baked Garlic Breadstick",
+                        "calories": 86,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Alfredo Sauce",
+                        "calories": 192,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cavatappi Pasta",
+                        "calories": 197,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Traditional Caesar Salad",
+                        "calories": 327,
+                        "allergens": [
+                            "eggs",
+                            "fish",
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    }
+                ],
+                "Dinner": [
+                    {
+                        "item_name": "Peach Cobbler with Biscuit Topping",
+                        "calories": 147,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Craisins",
+                        "calories": 28,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Onion Strings",
+                        "calories": 39,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Low Fat Vanilla Yogurt",
+                        "calories": 48,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Spicy Arrabbiata Pasta Bake",
+                        "calories": 305,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Italian Sausage",
+                        "calories": 248,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Lemon Garlic Broccoli",
+                        "calories": 53,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Parsley Parmesan Topping",
+                        "calories": 7,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sour Cream",
+                        "calories": 53,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Cheddar Cheese",
+                        "calories": 222,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Adobo Roasted Turkey",
+                        "calories": 92,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Mexican Black Bean Stew",
+                        "calories": 154,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Southwest Arroz Verde",
+                        "calories": 89,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pico de Gallo",
+                        "calories": 8,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Steamed Aztec Corn",
+                        "calories": 66,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "BBQ Pulled Pork Sandwich",
+                        "calories": 245,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheeseburger",
+                        "calories": 373,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "French Fries",
+                        "calories": 228,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Red Onions",
+                        "calories": 11,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Salt Dusted Deli Chips",
+                        "calories": 102,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cavatappi Pasta",
+                        "calories": 192,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "location_name": "MarketPointe",
+            "category": "Resident Dining",
+            "building": "MarketPointe - Siddal Hall",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/marketpointe",
+            "meals": {
+                "Breakfast": [
+                    {
+                        "item_name": "Low Fat Strawberry Yogurt",
+                        "calories": 18,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Low Fat Vanilla Yogurt",
+                        "calories": 48,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pineapple",
+                        "calories": 14,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Strawberries",
+                        "calories": 21,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Honeydew Melon Cubes",
+                        "calories": 10,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Cantaloupe Cubes",
+                        "calories": 10,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Sweetened Coconut",
+                        "calories": 9,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Oats, Honey & Almonds Simply Granola",
+                        "calories": 11,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Honey",
+                        "calories": 22,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Scrambled Egg",
+                        "calories": 195,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Scrambled Tofu",
+                        "calories": 65,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pork Sausage Links",
+                        "calories": 171,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Turkey Sausage Links",
+                        "calories": 91,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Hash Browned Diced Potatoes",
+                        "calories": 165,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Buttermilk Pancakes",
+                        "calories": 181,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sausage Gravy & Biscuit",
+                        "calories": 258,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Oatmeal",
+                        "calories": 116,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Glazed Cinnamon Roll",
+                        "calories": 133,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Banana Streusel Muffin",
+                        "calories": 227,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Made to Order Omelet with Meat",
+                        "calories": 284,
+                        "allergens": [
+                            "eggs",
+                            "milk"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Mango Banana Smoothie",
+                        "calories": 103,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ],
+                "Lunch": [
+                    {
+                        "item_name": "Thousand Island Dressing",
+                        "calories": 139,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Balsamic Vinaigrette",
+                        "calories": 103,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Hard Boiled Egg",
+                        "calories": 44,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Spring Mix",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Mild Cheddar Cheese",
+                        "calories": 28,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Creamy Italian Dressing",
+                        "calories": 100,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Cucumber",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Carrots",
+                        "calories": 12,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Ranch Dressing",
+                        "calories": 127,
+                        "allergens": [
+                            "eggs",
+                            "milk",
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chunky Blue Cheese Dressing",
+                        "calories": 143,
+                        "allergens": [
+                            "eggs",
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Lemon Basil Vinaigrette",
+                        "calories": 333,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chopped Romaine",
+                        "calories": 5,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Broccoli Florets",
+                        "calories": 10,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Button Mushrooms",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Julienne Green Peppers",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Julienne Red Peppers",
+                        "calories": 9,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Simply Roasted Red Beets",
+                        "calories": 19,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Plain Quinoa",
+                        "calories": 111,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Extra Firm Tofu",
+                        "calories": 29,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Spinach",
+                        "calories": 7,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Red Grape Tomatoes",
+                        "calories": 5,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Low Sodium Garbanzo Beans (Chickpeas)",
+                        "calories": 27,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Low Sodium Black Beans",
+                        "calories": 24,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Diced Peaches",
+                        "calories": 12,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Black Olives",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Grated Parmesan Cheese",
+                        "calories": 22,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Garlic Roasted Roma Tomatoes",
+                        "calories": 11,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Crushed Red Pepper Flakes",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sauteed Broccoli & Garlic",
+                        "calories": 14,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheese Pizza",
+                        "calories": 219,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pepperoni Pizza",
+                        "calories": 243,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Red Pepper Flakes",
+                        "calories": 2,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cavatappi Pasta",
+                        "calories": 197,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Alfredo Sauce",
+                        "calories": 48,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Marinara Sauce",
+                        "calories": 29,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Hot Honey Crispy Cupping Pepperoni Pizza",
+                        "calories": 247,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Diced Grilled/Roasted Chicken Breast",
+                        "calories": 49,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Parmesan Herb Bread Crumbs",
+                        "calories": 33,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Garlic Chicken Penne Alfredo",
+                        "calories": 690,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Dill Pickle Chips",
+                        "calories": 1,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Red Onions",
+                        "calories": 10,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Buffalo Sauce",
+                        "calories": 109,
+                        "allergens": [
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "French Fries",
+                        "calories": 228,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sweet Thai Chile Sauce",
+                        "calories": 23,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Crispy Chick'n Tenders",
+                        "calories": 500,
+                        "allergens": [
+                            "gluten",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Gochujang BBQ Sauce",
+                        "calories": 139,
+                        "allergens": [
+                            "sesame",
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Buffalo Wings",
+                        "calories": 350,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Cheeseburger On Bun",
+                        "calories": 451,
+                        "allergens": [
+                            "gluten",
+                            "milk",
+                            "sesame",
+                            "wheat"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Plain Baked Potato",
+                        "calories": 237,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Baked Sweet Potato",
+                        "calories": 187,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Whipped Butter",
+                        "calories": 131,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cinnamon Brown Sugar Whipped Butter",
+                        "calories": 66,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cheddar Cheese Sauce",
+                        "calories": 33,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pulled BBQ Pork",
+                        "calories": 103,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Steamed Fresh Broccoli",
+                        "calories": 15,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mindful Vegetable Chili",
+                        "calories": 72,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Bell Pepper",
+                        "calories": 20,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Scallions",
+                        "calories": 5,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sour Cream",
+                        "calories": 53,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Crispy Fried Onions",
+                        "calories": 88,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "BBQ Sauce",
+                        "calories": 48,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Pickled Jalapeno Peppers",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Real Bacon Bits",
+                        "calories": 36,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Roasted Poblano Corn Chowder",
+                        "calories": 69,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Vegetarian Lentil Spinach Soup",
+                        "calories": 65,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Glazed Baked Ham",
+                        "calories": 109,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Smoked Gouda Cheese",
+                        "calories": 88,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Hawaiian Dinner Roll",
+                        "calories": 83,
+                        "allergens": [
+                            "gluten",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Honey Mustard Dressing",
+                        "calories": 67,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Housemade Pickle",
+                        "calories": 23,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mediterranean Baguette",
+                        "calories": 346,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Vinaigrette Slaw",
+                        "calories": 30,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chipotle Dusted Deli Chips",
+                        "calories": 103,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Deli Turkey",
+                        "calories": 58,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Smoked Ham",
+                        "calories": 32,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Cheddar Cheese",
+                        "calories": 57,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Swiss Cheese",
+                        "calories": 56,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Green Leaf Lettuce",
+                        "calories": 1,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Tomato Slices",
+                        "calories": 7,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Garlic Grilled Chicken",
+                        "calories": 99,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Marinated Vegetables",
+                        "calories": 36,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Provolone Cheese",
+                        "calories": 50,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Red Onions",
+                        "calories": 11,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mayonnaise",
+                        "calories": 100,
+                        "allergens": [
+                            "eggs"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Yellow Mustard",
+                        "calories": 8,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Robusto Caesar Dressing",
+                        "calories": 65,
+                        "allergens": [
+                            "eggs",
+                            "fish",
+                            "milk"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Hummus",
+                        "calories": 79,
+                        "allergens": [
+                            "sesame"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mild Banana Peppers",
+                        "calories": 6,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Tomato Basil Pollock",
+                        "calories": 121,
+                        "allergens": [
+                            "fish"
+                        ],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Rosemary & Thyme Portobello Mushroom",
+                        "calories": 100,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Quinoa Primavera",
+                        "calories": 208,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Grilled Asparagus",
+                        "calories": 16,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Italian Cucumber Salad",
+                        "calories": 84,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Two Peanut Butter Cookies",
+                        "calories": 213,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "peanut",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cookies and Cream Blondie",
+                        "calories": 224,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Strawberries and Cream Cupcake",
+                        "calories": 277,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Southwestern Chipotle Chicken Salad",
+                        "calories": 375,
+                        "allergens": [
+                            "eggs",
+                            "milk",
+                            "soybean"
+                        ],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Chipotle Chicken Breast",
+                        "calories": 128,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Refried Pinto Beans",
+                        "calories": 67,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sofrito Black Beans",
+                        "calories": 45,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Steamed Cilantro Lime Rice",
+                        "calories": 182,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pico de Gallo",
+                        "calories": 8,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Baked Corn Tortilla Chips",
+                        "calories": 81,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Shredded Lettuce",
+                        "calories": 1,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Fresh Tomatoes",
+                        "calories": 5,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Sliced Black Olives",
+                        "calories": 7,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Diced Yellow Onions",
+                        "calories": 11,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ],
+                "Dinner": [
+                    {
+                        "item_name": "Golden Italian Dressing",
+                        "calories": 140,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Tortellini and Mushrooms in a Tomato Cream Sauce",
+                        "calories": 384,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Parfait Pro Lowfat Vanilla Yogurt",
+                        "calories": 20,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Strawberries",
+                        "calories": 9,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Whipped Butter",
+                        "calories": 206,
+                        "allergens": [
+                            "milk"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Steamed Broccoli",
+                        "calories": 10,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Pickled Sliced Cucumbers",
+                        "calories": 24,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mediterranean Baguette",
+                        "calories": 173,
+                        "allergens": [
+                            "gluten",
+                            "sesame",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Hummus",
+                        "calories": 71,
+                        "allergens": [
+                            "sesame",
+                            "soybean"
+                        ],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Gluten Free Penne",
+                        "calories": 386,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Red Onion",
+                        "calories": 15,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Bolognese Sauce",
+                        "calories": 112,
+                        "allergens": [],
+                        "dietary_tags": []
+                    },
+                    {
+                        "item_name": "Roasted Zucchini",
+                        "calories": 51,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Mixed Greens",
+                        "calories": 4,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Two Oatmeal Raisin Cookies",
+                        "calories": 207,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Peanut Butter Chocolate Oreo Brownie",
+                        "calories": 319,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "peanut",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Blueberry Cobbler Sweet Shot",
+                        "calories": 152,
+                        "allergens": [
+                            "eggs",
+                            "gluten",
+                            "milk",
+                            "soybean",
+                            "wheat"
+                        ],
+                        "dietary_tags": [
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Chipotle Chicken Breast",
+                        "calories": 142,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful"
+                        ]
+                    },
+                    {
+                        "item_name": "Roasted Mexican Street Corn",
+                        "calories": 121,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "mindful",
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Cilantro Lime Rice",
+                        "calories": 182,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    },
+                    {
+                        "item_name": "Housemade Tortilla Chips",
+                        "calories": 379,
+                        "allergens": [],
+                        "dietary_tags": [
+                            "plantbased",
+                            "vegan",
+                            "vegetarian"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "location_name": "Stadium View Caf\u00e9",
+            "category": "Resident Dining",
+            "building": "Bearcats Cafe - Tangeman University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Chick-fil-A",
+            "category": "Retail Dining",
+            "building": "Chick-Fil-A - Tangeman University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Cincy Grill",
+            "category": "Retail Dining",
+            "building": "Cincy Grill - Tangemen University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/cincy-grill",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Halal Shack",
+            "category": "Retail Dining",
+            "building": "The Halal Shack - Tangeman University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/halal-shack",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Pei Wei",
+            "category": "Retail Dining",
+            "building": "Pei Wei - Tangeman University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/pei-wei",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "The 86 Coffee Bar",
+            "category": "Cafes",
+            "building": "College-Conservatory of Music",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/the-86-coffee-bar",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Bearcat Social",
+            "category": "Cafes",
+            "building": "Bearcat Social - Tangeman University Center",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/bearcat-social",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Starbucks Library",
+            "category": "Cafes",
+            "building": "Starbucks @ Langsam Library",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-library",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Starbucks LCB",
+            "category": "Cafes",
+            "building": "Starbucks @ Lindner Hall",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-lcb",
+            "meals": {
+                "All Day": []
+            }
+        }
+    ]
+}
