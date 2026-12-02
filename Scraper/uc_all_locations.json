@@ -1,0 +1,142 @@
+[
+    {
+        "name": "The 86 Coffee Bar",
+        "building": "College-Conservatory of Music",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Clermont Cougar Cafe",
+        "building": "Clermont Cougar Cafe @ Peter-Jones Bldg",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Center Court",
+        "building": "Center Court - Campus Recreation Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "On The Green",
+        "building": "On The Green - Marian Spencer Hall",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Chick-fil-A",
+        "building": "Chick-Fil-A - Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "MarketPointe",
+        "building": "MarketPointe - Siddal Hall",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Cincy Grill",
+        "building": "Cincy Grill - Tangemen University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Bearcat Social",
+        "building": "Bearcat Social - Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Mainstreet Express Mart",
+        "building": "Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Campus View Cafe",
+        "building": "Campus View Cafe - University Hall",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "DAAP Cafe",
+        "building": "DAAP Cafe @ Aronoff Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Blue Ash Cafe",
+        "building": "UC Blue Ash Cafe @ Mutntz Hall",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Teachers Cafe",
+        "building": "Teachers Cafe",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Starbucks Library",
+        "building": "Starbucks @ Langsam Library",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Starbucks LCB",
+        "building": "Starbucks @ Lindner Hall",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Halal Shack",
+        "building": "The Halal Shack - Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Pei Wei",
+        "building": "Pei Wei - Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Stadium View Caf\u00e9",
+        "building": "Bearcats Cafe - Tangeman University Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Shake Smart",
+        "building": "Located in the Campus Rec Center",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    },
+    {
+        "name": "Starbucks MSB",
+        "building": "Starbucks @ Medical Science Building",
+        "is_open": false,
+        "status": "CLOSED",
+        "url": "https://sodexomyway.com{slug}"
+    }
+]
