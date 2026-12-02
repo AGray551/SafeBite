@@ -1,0 +1,42 @@
+{
+    "scraped_at": "2026-12-02T05:03:32.842843",
+    "menu_date": "2026-12-02",
+    "locations": [
+        {
+            "location_name": "Center Court",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/center-court",
+            "meals": {
+                "Breakfast": [],
+                "Lunch": [],
+                "Dinner": []
+            }
+        },
+        {
+            "location_name": "On The Green",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/on-the-green",
+            "meals": {
+                "Breakfast": [],
+                "Lunch": [],
+                "Dinner": []
+            }
+        },
+        {
+            "location_name": "MarketPointe",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/marketpointe",
+            "meals": {
+                "Breakfast": [],
+                "Lunch": [],
+                "Dinner": []
+            }
+        },
+        {
+            "location_name": "Stadium View Cafe",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
+            "meals": {
+                "Breakfast": [],
+                "Lunch": [],
+                "Dinner": []
+            }
+        }
+    ]
+}
