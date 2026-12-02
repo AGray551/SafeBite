@@ -14,9 +14,13 @@ MEAL_PERIODS = ["Breakfast", "Lunch", "Dinner"]
 
 async def scrape_all_menus():
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=False)
+        browser = await p.chromium.launch(
+            headless=False,
+            args=["--disable-blink-features=AutomationControlled"]
+        )
         context = await browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            viewport={"width": 1280, "height": 800}
         )
         page = await context.new_page()
 
@@ -29,9 +33,19 @@ async def scrape_all_menus():
 
         for loc in DINING_LOCATIONS:
             target_url = f"https://{host}/en-us/locations/{loc['slug']}"
-            print(f"Scraping {loc['name']} ({target_url})...")
+            print(f"\nScraping {loc['name']} ({target_url})...")
             await page.goto(target_url, wait_until="domcontentloaded")
-            await page.wait_for_timeout(4000)
+            await page.wait_for_timeout(5000)
+
+            # Automatically dismiss the OneTrust cookie banner if it pops up
+            try:
+                accept_btn = page.locator("#onetrust-accept-btn-handler, button:has-text('Accept All'), button:has-text('Accept Cookies')")
+                if await accept_btn.count() > 0:
+                    await accept_btn.first.click(timeout=3000)
+                    print("  Dismissed cookie banner.")
+                    await page.wait_for_timeout(2000)
+            except Exception:
+                pass
 
             location_entry = {
                 "location_name": loc["name"],
@@ -47,7 +61,7 @@ async def scrape_all_menus():
                         meal_tab = page.get_by_text(meal, exact=True)
                     if await meal_tab.count() > 0:
                         await meal_tab.first.click()
-                        await page.wait_for_timeout(2500)
+                        await page.wait_for_timeout(3000)
                 except Exception:
                     pass
 
