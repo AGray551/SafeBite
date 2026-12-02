@@ -1,0 +1,39 @@
+name: Daily UC Dining Menu Scraper
+
+on:
+  schedule:
+    # Runs every day at 11:30 UTC (6:30 AM EST)
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  scrape-menus:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright & Chromium
+        working-directory: ./scraper
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium --with-deps
+
+      - name: Run menu scraper
+        working-directory: ./scraper
+        run: xvfb-run --auto-servernum python scrape_menus_clean.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add scraper/uc_daily_menus_clean.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update daily UC dining menus" && git push)
