@@ -8,7 +8,7 @@ The team's project is **SafeBite** (ref `taljrvrqbfkqzbibaqba`, URL `https://tal
 
 | Step                      | Status                                                                                                                                           |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Create the tables      | Student tables done on 2026-10-19 (`20261019215226_student_accounts`); dining tables **not applied yet** (`20261021234529_dining_data_pipeline`) |
+| 1. Create the tables      | Student tables done on 2026-10-19 (`20261019215226_student_accounts`); dining tables and `collector_runs` done on 2026-12-01 (`20261201195850`, `20261201195915`) |
 | 2. Configure sign-in      | Email confirmation works; confirm the minimum password length and decide on email delivery ([roadmap](roadmap.md#decisions-needed))              |
 | 3. Invite teammates       | Conner                                                                                                                                           |
 | 4. Connect your local app | Each teammate; see [local-setup.md](local-setup.md)                                                                                              |
@@ -30,7 +30,7 @@ npx supabase db push                            # runs every file in supabase/mi
 
 **Option B: SQL Editor.** In the dashboard, open **SQL Editor**, paste the contents of each file in `supabase/migrations/` (oldest first), and click **Run**.
 
-Then check it: **Table Editor** should list `dietary_profiles`, `favorites` and `reports` with RLS enabled, **Advisors → Security Advisor** should show no findings, and [`supabase/tests/rls_check.sql`](../supabase/tests/rls_check.sql) should report **RLS CHECK PASSED** when run in the SQL Editor (see [rls.md](rls.md#checking-it)).
+Then check it: **Table Editor** should list `dietary_profiles`, `favorites` and `reports` with RLS enabled, **Advisors → Security Advisor** should show only an INFO note that `menu_item_changes` has RLS on with no policies (intended: only the importer uses it), and [`supabase/tests/rls_check.sql`](../supabase/tests/rls_check.sql) should report **RLS CHECK PASSED** when run in the SQL Editor (see [rls.md](rls.md#checking-it)).
 
 ## 2. Configure sign-in
 

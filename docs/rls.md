@@ -101,7 +101,7 @@ Then:
 2. Add the attempts that must fail to [`supabase/tests/rls_check.sql`](../supabase/tests/rls_check.sql).
 3. Apply the migration and run the checks below.
 
-Tables of shared, public data (like future dining halls and menus) work differently: everyone may read, nobody may write through the API. For those, use a `for select to anon, authenticated using (true)` policy, grant only `select`, and let the scraper write with the secret key.
+Tables of shared, public data (dining locations, menus, `collector_runs`) work differently: everyone may read, nobody may write through the API. For those, use a `for select to anon, authenticated using (true)` policy and grant only `select`. The menu collector writes them over a direct database connection (`SUPABASE_DB_URL`), which isn't subject to RLS; see [collector/README.md](../collector/README.md).
 
 ## Checking it
 

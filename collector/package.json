@@ -1,0 +1,22 @@
+{
+  "name": "safebite-collector",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Collects UC Dining menus every day and loads them into Supabase.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "collect": "node src/collect.mjs",
+    "import": "node src/import.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "playwright": "^1.65.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

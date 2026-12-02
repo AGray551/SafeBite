@@ -8,6 +8,8 @@
 --   RLS CHECK FAILED ...   at least one line says ALLOWED; fix the policies before shipping
 --
 -- When you add a table, add the attempts students and guests must NOT be able to make.
+--
+-- Needs every migration in supabase/migrations/ applied, including the dining-data tables.
 
 do $$
 declare
@@ -30,6 +32,22 @@ begin
   begin delete from public.reports; r := r || ' | student deletes reports: ALLOWED';
   exception when insufficient_privilege then r := r || ' | student deletes reports: blocked'; end;
 
+  -- Dining data and the collector's run log are written only by the importer.
+  begin insert into public.dining_locations (id, name, structured_menu_status) values ('x', 'x', 'page_unavailable'); r := r || ' | student adds a dining location: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student adds a dining location: blocked'; end;
+  begin update public.menu_items set name = 'x'; r := r || ' | student edits menu items: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student edits menu items: blocked'; end;
+  begin delete from public.menu_snapshots; r := r || ' | student deletes menu snapshots: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student deletes menu snapshots: blocked'; end;
+  begin perform 1 from public.menu_item_changes; r := r || ' | student reads raw menu changes: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student reads raw menu changes: blocked'; end;
+  begin insert into public.collector_runs (source) values ('collector'); r := r || ' | student logs a collector run: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student logs a collector run: blocked'; end;
+  begin update public.collector_runs set status = 'succeeded'; r := r || ' | student edits collector runs: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student edits collector runs: blocked'; end;
+  begin update public.safety_alerts set allergen = 'x'; r := r || ' | student rewrites an alert: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | student rewrites an alert: blocked'; end;
+
   -- A guest (not signed in)
   perform set_config('role', 'anon', true);
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -46,6 +64,13 @@ begin
   exception when insufficient_privilege then r := r || ' | guest writes a profile: blocked'; end;
   begin insert into public.favorites (user_id, kind, target_id) values (other, 'item', 'x'); r := r || ' | guest adds a favorite: ALLOWED';
   exception when insufficient_privilege then r := r || ' | guest adds a favorite: blocked'; end;
+
+  begin insert into public.menu_items (id, snapshot_id, source_position, allergen_data_status, content_hash) values ('x', 'x', 0, 'missing', repeat('0', 64)); r := r || ' | guest adds a menu item: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | guest adds a menu item: blocked'; end;
+  begin delete from public.collector_runs; r := r || ' | guest deletes collector runs: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | guest deletes collector runs: blocked'; end;
+  begin perform 1 from public.safety_alerts; r := r || ' | guest reads safety alerts: ALLOWED';
+  exception when insufficient_privilege then r := r || ' | guest reads safety alerts: blocked'; end;
 
   raise exception '%',
     case when r like '%ALLOWED%' then 'RLS CHECK FAILED' else 'RLS CHECK PASSED (nothing saved)' end || r;

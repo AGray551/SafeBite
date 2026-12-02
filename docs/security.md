@@ -6,7 +6,7 @@ How SafeBite keeps students' dietary data private, what has been checked, and wh
 
 - **The database enforces access, not the app.** The browser talks to Supabase with the publishable key, which is public by design. Row level security and trimmed table privileges limit every student to their own rows and let guests only send anonymous reports. Details: [rls.md](rls.md).
 - **Passwords and sessions are Supabase Auth's job.** Supabase stores passwords hashed; SafeBite never stores them. Sessions are signed tokens that Supabase issues and refreshes. Details: [authentication.md](authentication.md).
-- **The secret key stays out of the app.** The secret key (or legacy `service_role` key) bypasses RLS. It belongs only in trusted server-side code like the future scraper, never in the web app or in git.
+- **Server credentials stay out of the app.** The secret key (or legacy `service_role` key) and the database connection string both bypass RLS. They belong only in trusted server-side code, never in the web app or in git. The menu collector uses the connection string, stored as the `SUPABASE_DB_URL` GitHub Actions secret (or a git-ignored `collector/.env` locally).
 - **Only what's needed is stored:** an email, a name, the dietary profile, favorites and reports.
 
 ## What has been verified

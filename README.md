@@ -82,8 +82,7 @@ The MVP covers finding dining halls, viewing scraped menus with dietary safety i
 | [`docs/`](docs/) | Project documentation: how SafeBite works, the roadmap, setup, authentication, database, row level security, security. Start at [docs/README.md](docs/README.md). |
 | [`data/uc-dining/`](data/uc-dining/) | The 2026-10-19 UC Dining seed export the importer will load. |
 | [`scripts/`](scripts/) | `generate-mock-fixtures.mjs` turns the seed export into the web app's sample data. |
-
-The menu importer and, later, the scheduled collector will live alongside these; their contract is in [docs/dining-data-import.md](docs/dining-data-import.md).
+| [`collector/`](collector/) | The daily menu collector and importer: collects UC Dining menus with a headless browser every morning (GitHub Actions) and loads them into Supabase. See [collector/README.md](collector/README.md). |
 
 To run the web app locally:
 
@@ -105,7 +104,7 @@ Status as of 2026-11-02. Details, next steps and open decisions: **[docs/roadmap
 | --- | --- |
 | 1. Planning & Architecture | Mostly done (hosting and scraping approach still open) |
 | 2. UX & Prototype | Done |
-| 3. Backend Foundation (including the menu scraper and data pipeline) | In progress: accounts and student tables live in Supabase; dining schema written but not applied; importer not built |
+| 3. Backend Foundation (including the menu scraper and data pipeline) | In progress: accounts and student tables live in Supabase; daily menu collector and importer built and tested, waiting on the dining migration and a database secret to go live |
 | 4. Student Web App | Built, running on the 2026-10-19 UC Dining export |
 | 5. Crowd, Orders & Admin | Deferred (stretch, see [Later](#later-needs-data-or-access-we-dont-have-yet)) |
 | 6. Integration & Testing | In progress: 210 automated tests passing; live sign-up and sign-in tested |

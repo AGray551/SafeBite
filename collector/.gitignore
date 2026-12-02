@@ -1,0 +1,2 @@
+# Collection output (raw responses and normalized snapshots). CI keeps these as workflow artifacts.
+out/
