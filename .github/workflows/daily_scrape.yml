@@ -22,13 +22,13 @@ jobs:
           python-version: "3.11"
 
       - name: Install Playwright & Chromium
-        working-directory: ./Scraper/Scraper
+        working-directory: ./Scraper
         run: |
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
       - name: Run menu scraper
-        working-directory: ./Scraper/Scraper
+        working-directory: ./Scraper
         run: xvfb-run --auto-servernum python scrape_uc.py
 
       - name: Commit and push updated JSON
