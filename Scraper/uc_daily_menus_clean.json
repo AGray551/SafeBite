@@ -1,51 +1,7 @@
 {
-    "scraped_at": "2026-12-08T00:41:47.331075",
+    "scraped_at": "2026-12-08T22:34:11.315047",
     "menu_date": "2026-12-08",
     "locations": [
-        {
-            "location_name": "Center Court",
-            "category": "Resident Dining",
-            "building": "Center Court - Campus Recreation Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/center-court",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "MarketPointe",
-            "category": "Resident Dining",
-            "building": "MarketPointe - Siddal Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/marketpointe",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "On The Green",
-            "category": "Resident Dining",
-            "building": "On The Green - Marian Spencer Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/on-the-green",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Stadium View Caf\u00e9",
-            "category": "Resident Dining",
-            "building": "Bearcats Cafe - Tangeman University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
-            "meals": {
-                "All Day": []
-            }
-        },
         {
             "location_name": "Chick-fil-A",
             "category": "Retail Dining",
