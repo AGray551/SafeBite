@@ -1,18 +1,7 @@
 {
-    "scraped_at": "2026-12-08T22:34:11.315047",
-    "menu_date": "2026-12-08",
+    "scraped_at": "2026-12-10T01:41:10.290844",
+    "menu_date": "2026-12-10",
     "locations": [
-        {
-            "location_name": "Chick-fil-A",
-            "category": "Retail Dining",
-            "building": "Chick-Fil-A - Tangeman University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
-            "meals": {
-                "All Day": []
-            }
-        },
         {
             "location_name": "Cincy Grill",
             "category": "Retail Dining",
@@ -36,23 +25,23 @@
             }
         },
         {
+            "location_name": "Chick-fil-A",
+            "category": "Retail Dining",
+            "building": "Chick-Fil-A - Tangeman University Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
             "location_name": "Pei Wei",
             "category": "Retail Dining",
             "building": "Pei Wei - Tangeman University Center",
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/pei-wei",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "The 86 Coffee Bar",
-            "category": "Cafes",
-            "building": "College-Conservatory of Music",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/the-86-coffee-bar",
             "meals": {
                 "All Day": []
             }
@@ -69,23 +58,34 @@
             }
         },
         {
+            "location_name": "DAAP Cafe",
+            "category": "Cafes",
+            "building": "DAAP Cafe @ Aronoff Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/daap-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Clermont Cougar Cafe",
+            "category": "Cafes",
+            "building": "Clermont Cougar Cafe @ Peter-Jones Bldg",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/clermont-cougar-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
             "location_name": "Blue Ash Cafe",
             "category": "Cafes",
             "building": "UC Blue Ash Cafe @ Mutntz Hall",
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/blue-ash-cafe",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Campus View Cafe",
-            "category": "Cafes",
-            "building": "Campus View Cafe - University Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/campus-view-cafe",
             "meals": {
                 "All Day": []
             }
