@@ -1,6 +1,6 @@
 {
-    "scraped_at": "2026-12-13T03:09:44.005846",
-    "menu_date": "2026-12-13",
+    "scraped_at": "2026-12-14T02:37:21.067377",
+    "menu_date": "2026-12-14",
     "locations": [
         {
             "location_name": "On The Green",
@@ -47,17 +47,6 @@
             }
         },
         {
-            "location_name": "Shake Smart",
-            "category": "Retail Dining",
-            "building": "Located in the Campus Rec Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/shake-smart",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
             "location_name": "Cincy Grill",
             "category": "Retail Dining",
             "building": "Cincy Grill - Tangemen University Center",
@@ -86,6 +75,17 @@
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Pei Wei",
+            "category": "Retail Dining",
+            "building": "Pei Wei - Tangeman University Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/pei-wei",
             "meals": {
                 "All Day": []
             }
