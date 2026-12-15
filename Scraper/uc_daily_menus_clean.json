@@ -1,6 +1,6 @@
 {
-    "scraped_at": "2026-12-14T02:37:21.067377",
-    "menu_date": "2026-12-14",
+    "scraped_at": "2026-12-15T08:52:52.148537",
+    "menu_date": "2026-12-15",
     "locations": [
         {
             "location_name": "On The Green",
@@ -91,6 +91,28 @@
             }
         },
         {
+            "location_name": "Campus View Cafe",
+            "category": "Cafes",
+            "building": "Campus View Cafe - University Hall",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/campus-view-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Starbucks MSB",
+            "category": "Cafes",
+            "building": "Starbucks @ Medical Science Building",
+            "is_open": true,
+            "status": "OPEN",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-msb",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
             "location_name": "Bearcat Social",
             "category": "Cafes",
             "building": "Bearcat Social - Tangeman University Center",
@@ -108,28 +130,6 @@
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/daap-cafe",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Clermont Cougar Cafe",
-            "category": "Cafes",
-            "building": "Clermont Cougar Cafe @ Peter-Jones Bldg",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/clermont-cougar-cafe",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Blue Ash Cafe",
-            "category": "Cafes",
-            "building": "UC Blue Ash Cafe @ Mutntz Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/blue-ash-cafe",
             "meals": {
                 "All Day": []
             }
