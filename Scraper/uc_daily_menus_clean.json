@@ -1,7 +1,51 @@
 {
-    "scraped_at": "2026-12-16T20:24:34.127549",
-    "menu_date": "2026-12-16",
+    "scraped_at": "2026-12-17T17:17:46.277691",
+    "menu_date": "2026-12-17",
     "locations": [
+        {
+            "location_name": "On The Green",
+            "category": "Resident Dining",
+            "building": "On The Green - Marian Spencer Hall",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/on-the-green",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "MarketPointe",
+            "category": "Resident Dining",
+            "building": "MarketPointe - Siddal Hall",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/marketpointe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Center Court",
+            "category": "Resident Dining",
+            "building": "Center Court - Campus Recreation Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/center-court",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Stadium View Caf\u00e9",
+            "category": "Resident Dining",
+            "building": "Bearcats Cafe - Tangeman University Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
         {
             "location_name": "Shake Smart",
             "category": "Retail Dining",
