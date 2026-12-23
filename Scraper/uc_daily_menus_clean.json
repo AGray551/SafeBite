@@ -1,6 +1,6 @@
 {
-    "scraped_at": "2026-12-22T18:15:15.180427",
-    "menu_date": "2026-12-22",
+    "scraped_at": "2026-12-23T18:05:56.348146",
+    "menu_date": "2026-12-23",
     "locations": [
         {
             "location_name": "On The Green",
@@ -42,50 +42,6 @@
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Shake Smart",
-            "category": "Retail Dining",
-            "building": "Located in the Campus Rec Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/shake-smart",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Cincy Grill",
-            "category": "Retail Dining",
-            "building": "Cincy Grill - Tangemen University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/cincy-grill",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Halal Shack",
-            "category": "Retail Dining",
-            "building": "The Halal Shack - Tangeman University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/halal-shack",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Chick-fil-A",
-            "category": "Retail Dining",
-            "building": "Chick-Fil-A - Tangeman University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
             "meals": {
                 "All Day": []
             }
