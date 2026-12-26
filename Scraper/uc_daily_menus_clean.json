@@ -1,6 +1,6 @@
 {
-    "scraped_at": "2026-12-25T17:54:48.114313",
-    "menu_date": "2026-12-25",
+    "scraped_at": "2026-12-26T16:57:55.922955",
+    "menu_date": "2026-12-26",
     "locations": [
         {
             "location_name": "Shake Smart",
@@ -58,34 +58,34 @@
             }
         },
         {
-            "location_name": "Starbucks LCB",
-            "category": "Cafes",
-            "building": "Starbucks @ Lindner Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-lcb",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
-            "location_name": "Starbucks MSB",
-            "category": "Cafes",
-            "building": "Starbucks @ Medical Science Building",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-msb",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
             "location_name": "DAAP Cafe",
             "category": "Cafes",
             "building": "DAAP Cafe @ Aronoff Center",
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/daap-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Clermont Cougar Cafe",
+            "category": "Cafes",
+            "building": "Clermont Cougar Cafe @ Peter-Jones Bldg",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/clermont-cougar-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Blue Ash Cafe",
+            "category": "Cafes",
+            "building": "UC Blue Ash Cafe @ Mutntz Hall",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/blue-ash-cafe",
             "meals": {
                 "All Day": []
             }
