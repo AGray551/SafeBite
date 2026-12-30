@@ -1,14 +1,47 @@
 {
-    "scraped_at": "2026-12-29T19:01:25.819007",
-    "menu_date": "2026-12-29",
+    "scraped_at": "2026-12-30T20:54:15.064301",
+    "menu_date": "2026-12-30",
     "locations": [
         {
-            "location_name": "Shake Smart",
-            "category": "Retail Dining",
-            "building": "Located in the Campus Rec Center",
+            "location_name": "On The Green",
+            "category": "Resident Dining",
+            "building": "On The Green - Marian Spencer Hall",
             "is_open": false,
             "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/shake-smart",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/on-the-green",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "MarketPointe",
+            "category": "Resident Dining",
+            "building": "MarketPointe - Siddal Hall",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/marketpointe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Center Court",
+            "category": "Resident Dining",
+            "building": "Center Court - Campus Recreation Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/center-court",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Stadium View Caf\u00e9",
+            "category": "Resident Dining",
+            "building": "Bearcats Cafe - Tangeman University Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/stadium-view-cafe",
             "meals": {
                 "All Day": []
             }
@@ -42,6 +75,17 @@
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/chick-fil-a",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Pei Wei",
+            "category": "Retail Dining",
+            "building": "Pei Wei - Tangeman University Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/pei-wei",
             "meals": {
                 "All Day": []
             }
