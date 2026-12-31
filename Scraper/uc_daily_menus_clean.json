@@ -1,6 +1,6 @@
 {
-    "scraped_at": "2026-12-30T20:54:15.064301",
-    "menu_date": "2026-12-30",
+    "scraped_at": "2026-12-31T18:56:37.570701",
+    "menu_date": "2026-12-31",
     "locations": [
         {
             "location_name": "On The Green",
@@ -47,6 +47,17 @@
             }
         },
         {
+            "location_name": "Shake Smart",
+            "category": "Retail Dining",
+            "building": "Located in the Campus Rec Center",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/shake-smart",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
             "location_name": "Cincy Grill",
             "category": "Retail Dining",
             "building": "Cincy Grill - Tangemen University Center",
@@ -80,17 +91,6 @@
             }
         },
         {
-            "location_name": "Pei Wei",
-            "category": "Retail Dining",
-            "building": "Pei Wei - Tangeman University Center",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/pei-wei",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
             "location_name": "Starbucks MSB",
             "category": "Cafes",
             "building": "Starbucks @ Medical Science Building",
@@ -113,23 +113,23 @@
             }
         },
         {
-            "location_name": "Starbucks LCB",
-            "category": "Cafes",
-            "building": "Starbucks @ Lindner Hall",
-            "is_open": false,
-            "status": "CLOSED",
-            "url": "https://ucdining.sodexomyway.com/en-us/locations/starbucks-lcb",
-            "meals": {
-                "All Day": []
-            }
-        },
-        {
             "location_name": "DAAP Cafe",
             "category": "Cafes",
             "building": "DAAP Cafe @ Aronoff Center",
             "is_open": false,
             "status": "CLOSED",
             "url": "https://ucdining.sodexomyway.com/en-us/locations/daap-cafe",
+            "meals": {
+                "All Day": []
+            }
+        },
+        {
+            "location_name": "Clermont Cougar Cafe",
+            "category": "Cafes",
+            "building": "Clermont Cougar Cafe @ Peter-Jones Bldg",
+            "is_open": false,
+            "status": "CLOSED",
+            "url": "https://ucdining.sodexomyway.com/en-us/locations/clermont-cougar-cafe",
             "meals": {
                 "All Day": []
             }
